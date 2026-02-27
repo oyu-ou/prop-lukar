@@ -37,7 +37,7 @@
 		},
         "layout": {
             "contentSize": "100dvh",
-            "wideSize": "1240px"
+            "wideSize": "1280px"
 		},
         "spacing": {
 			"defaultSpacingSizes": false,
