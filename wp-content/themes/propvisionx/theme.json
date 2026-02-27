@@ -2,7 +2,128 @@
     "$schema": "https://schemas.wp.org/trunk/theme.json",
     "version": 3,
     "settings": {
-        "appearanceTools": true
+        "appearanceTools": true,
+		"color": {
+			"defaultDuotone": false,
+			"defaultGradients": false,
+			"defaultPalette": false,
+			"palette": [
+				{
+					"color": "#FFFFFF",
+					"name": "White",
+					"slug": "white"
+				},
+				{
+					"color": "#000000",
+					"name": "black",
+					"slug": "black"
+				},
+				{
+					"color": "#787878",
+					"name": "grey-1",
+					"slug": "grey-1"
+				},
+				{
+					"color": "#02567B",
+					"name": "Accent 1",
+					"slug": "primary"
+				},
+                {
+					"color": "#02567B",
+					"name": "Accent 1",
+					"slug": "primary"
+				}
+			]
+		},
+        "layout": {
+            "contentSize": "100dvh",
+            "wideSize": "1240px"
+		},
+        "spacing": {
+			"defaultSpacingSizes": false,
+			"spacingSizes": [
+				{
+					"name": "S",
+					"size": "10px",
+					"slug": "10"
+				},
+				{
+					"name": "M",
+					"size": "20px",
+					"slug": "20"
+				},
+				{
+					"name": "Regular",
+					"size": "clamp(20px, 3vw, 40px)",
+					"slug": "40"
+				},
+				{
+					"name": "L",
+					"size": "clamp(80px, 6vw, 100px)",
+					"slug": "100"
+				}
+			],
+			"units": [
+				"%",
+				"px",
+				"em",
+				"rem",
+				"vh",
+				"vw"
+			]
+		},
+        "typography": {
+			"writingMode": true,
+			"defaultFontSizes": false,
+			"fluid": true,
+			"fontSizes": [
+                {
+					"fluid": {
+						"max": "0.875rem",
+						"min": "0.75rem"
+					},
+					"name": "Small",
+					"size": "0.875rem",
+					"slug": "small"
+				},
+				{
+					"fluid": {
+						"max": "1rem",
+						"min": "0.875rem"
+					},
+					"name": "Regular",
+					"size": "1rem",
+					"slug": "regular"
+				},
+				{
+					"fluid": {
+						"max": "1.25rem",
+						"min": "1rem"
+					},
+					"name": "Medium",
+					"size": "1.25rem",
+					"slug": "medium"
+				},
+				{
+					"fluid": {
+						"max": "1.75rem",
+						"min": "1rem"
+					},
+					"name": "Large",
+					"size": "1.75rem",
+					"slug": "large"
+				},
+				{
+					"fluid": {
+						"max": "2.5rem",
+						"min": "1.125rem"
+					},
+					"name": "Extra Large",
+					"size": "2.5rem",
+					"slug": "x-large"
+				}
+			]
+		}
     },
     "templateParts": [
         {
