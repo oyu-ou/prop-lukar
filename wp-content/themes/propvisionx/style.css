@@ -24,8 +24,12 @@ footer > * {
 }
 
 header {
+    position: fixed;
+    top: 0;
+    width: 100%;
     padding: var(--wp--preset--spacing--20) 0;
-    
+    background-color: var(--wp--preset--color--white);
+    z-index: 100;
 }
 
 footer {
@@ -65,3 +69,30 @@ footer hr.wp-block-separator {
     margin: var(--wp--preset--spacing--40) 0;
     background-color: var(--wp--preset--color--white);
 }
+
+/* hero */
+
+.hero {
+    height: 100dvh;
+    margin: 0;
+}
+
+.hero figure,
+.hero img {
+    height: 100%;
+}
+
+.hero .wp-block-image img {
+    width: 100%;
+    object-fit: cover;
+}
+
+.hero .hero-title {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+    .hero-title > h1 {
+        color: var(--wp--preset--color--white);
+        line-height: .8;
+    }
