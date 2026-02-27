@@ -17,6 +17,8 @@
 
 <!-- wp:group {"className":"hero-group","layout":{"type":"constrained","wideSize":"1240px"}} -->
 <div class="wp-block-group"><!-- wp:heading {"textAlign":"center","level":1} -->
+
+<!-- wp:heading {"textAlign":"center","level":1,"className":"hero-title"} -->
 <h1 class="wp-block-heading hero-title has-text-align-center">Unsere Vision</h1>
 <!-- /wp:heading --></div>
 <!-- /wp:group --></div>
