@@ -75,24 +75,22 @@ footer hr.wp-block-separator {
 .hero {
     height: 100dvh;
     margin: 0;
+    background-color: var(--wp--preset--color--grey-1);
 }
 
-.hero figure,
-.hero img {
-    height: 100%;
-}
-
-.hero .wp-block-image img {
-    width: 100%;
-    object-fit: cover;
-}
-
-.hero .hero-title {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-}
-    .hero-title > h1 {
-        color: var(--wp--preset--color--white);
-        line-height: .8;
+    .hero figure,
+    .hero img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
     }
+
+    .hero .hero-title {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+    }
+        .hero-title > h1 {
+            color: var(--wp--preset--color--white);
+            line-height: .8;
+        }
