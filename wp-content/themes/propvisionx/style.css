@@ -12,8 +12,63 @@ License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
 
+:root {
+    --color-black: #000;
+    --color-white: #fff;
+    --color-primary: #02567B;
+
+    --space-default: 20px;
+
+    --space-s: calc(var(--space-default) / 2);
+    --space-m: calc(var(--space-default) * 1.6);
+    --space-l: calc(var(--space-default) * 2);
+    --space-xl: calc(var(--space-default) * 5);
+}
+
+header > *,
+footer > * {
+    max-width: calc(1240px + var(--wp--preset--spacing--20) * 2);
+    width: 100%;
+    margin: auto;
+    padding: 0 var(--space-default);
+}
+
+footer span,
+footer p,
+footer a {
+    font-size: calc(var(--wp--preset--font-size--regular) - 1px) !important;
+    color: var(--wp--preset--color--white) !important;
+}
+
+header {
+    padding: var(--space-default) 0;
+    
+}
+
 footer {
-    background-color: #000;
-    color: #fff;
-    padding: 40px 100px;
+    padding: var(--space-l) 0;
+    font-size: var(--wp--preset--font-size--regular);
+    background-color: var(--color-black);
+}
+
+hr {
+    border: none !important;
+    opacity: 0.1;
+}
+
+footer hr.wp-block-separator {
+    margin: var(--wp--preset--spacing--40) 0;
+    background-color: var(--color-white);
+}
+
+footer .footer-bottom {
+    margin: 0;
+}
+
+footer .footer-bottom ul {
+    grid-gap: var(--wp--preset--spacing--10);
+}
+
+footer .footer-bottom span {
+    color: var(--wp--preset--color--grey-1) !important;
 }
