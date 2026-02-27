@@ -10,14 +10,14 @@
 ?>
 
 <!-- wp:columns -->
-<div class="wp-block-columns"><!-- wp:column -->
+<div class="wp-block-columns hero"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:image {"id":52,"sizeSlug":"full","linkDestination":"none"} -->
 <figure class="wp-block-image size-full"><img src="https://propvisionx.ddev.site/wp-content/uploads/2026/02/hero-image-1-2.png" alt="" class="wp-image-52"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:group {"style":{"position":{"type":""}},"layout":{"type":"constrained","wideSize":"1240px"}} -->
 <div class="wp-block-group"><!-- wp:heading {"textAlign":"center","level":1} -->
-<h1 class="wp-block-heading has-text-align-center">Unsere Vision</h1>
+<h1 class="wp-block-heading hero-title has-text-align-center">Unsere Vision</h1>
 <!-- /wp:heading --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --></div>
