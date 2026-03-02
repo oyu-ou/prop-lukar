@@ -130,7 +130,7 @@ footer hr.wp-block-separator {
 
 /* contact slider */
 
-.section-contact .section-headlines {
+.section-contact .section-headlines > * {
     color: var(--wp--preset--color--grey-2);
     font-style: italic;
 }
