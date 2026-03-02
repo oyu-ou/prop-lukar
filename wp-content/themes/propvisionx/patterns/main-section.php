@@ -12,7 +12,6 @@
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|100","bottom":"var:preset|spacing|100","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--100);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--100);padding-left:var(--wp--preset--spacing--40)">
 
-  <!-- Headline leer, Redakteur kann schreiben -->
   <!-- wp:heading {"style":{"layout":{"columnSpan":2}}} -->
   <h2 class="wp-block-heading">Titel hier einfügen</h2>
   <!-- /wp:heading -->
@@ -29,27 +28,25 @@
         <h3 class="wp-block-heading"><em>Untertitel hier einfügen</em></h3>
         <!-- /wp:heading -->
       </div>
+      
+      <!-- wp:group {"layout":{"type":"flex","orientation":"vertical","justifyContent":"right"}} -->
+      <div class="wp-block-group" style="display:flex; flex-direction:column; justify-content:right;">
+        <!-- wp:heading {"level":3} -->
+        <h3 class="wp-block-heading">Punkt 1</h3>
+        <!-- /wp:heading -->
+  
+        <!-- wp:heading {"level":3} -->
+        <h3 class="wp-block-heading">Punkt 2</h3>
+        <!-- /wp:heading -->
+  
+        <!-- wp:heading {"level":3} -->
+        <h3 class="wp-block-heading">Punkt 3</h3>
+        <!-- /wp:heading -->
+      </div>
     </div>
     <!-- /wp:group -->
 
     <!-- Rechte Spalte -->
-    <!-- wp:group {"layout":{"type":"flex","orientation":"vertical","justifyContent":"right"}} -->
-    <div class="wp-block-group" style="display:flex; flex-direction:column; justify-content:right;">
-      <!-- wp:heading {"level":3} -->
-      <h3 class="wp-block-heading">Punkt 1</h3>
-      <!-- /wp:heading -->
-
-      <!-- wp:heading {"level":3} -->
-      <h3 class="wp-block-heading">Punkt 2</h3>
-      <!-- /wp:heading -->
-
-      <!-- wp:heading {"level":3} -->
-      <h3 class="wp-block-heading">Punkt 3</h3>
-      <!-- /wp:heading -->
-    </div>
-    <!-- /wp:group -->
-
-    <!-- Textabsätze leer -->
     <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20","padding":{"top":"0","bottom":"0"}}},"layout":{"type":"flex","orientation":"vertical"}} -->
     <div class="wp-block-group" style="padding-top:0;padding-bottom:0; display:flex; flex-direction:column;">
       <!-- wp:paragraph -->
