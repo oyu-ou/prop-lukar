@@ -9,16 +9,16 @@
  */
 ?>
 
-<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"var:preset|spacing|100","bottom":"var:preset|spacing|100"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group" style="padding-top:var(--wp--preset--spacing--100);padding-bottom:var(--wp--preset--spacing--100)">
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|100","bottom":"var:preset|spacing|100","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--100);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--100);padding-left:var(--wp--preset--spacing--40)">
 
-  <!-- Headline – leer, Redakteur kann schreiben -->
+  <!-- Headline leer, Redakteur kann schreiben -->
   <!-- wp:heading {"style":{"layout":{"columnSpan":2}}} -->
   <h2 class="wp-block-heading">Titel hier einfügen</h2>
   <!-- /wp:heading -->
 
   <!-- Zwei-Spalten Layout -->
-  <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40","margin":{"top":"0"}}},"layout":{"type":"grid","columnCount":2,"minimumColumnWidth":null}} -->
+  <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40","margin":{"top":"0"}}},"layout":{"type":"grid","columnCount":2}} -->
   <div class="wp-block-group" style="margin-top:0">
 
     <!-- Linke Spalte -->
@@ -49,15 +49,15 @@
     </div>
     <!-- /wp:group -->
 
-    <!-- Textabsätze – leer, Redakteur kann schreiben -->
+    <!-- Textabsätze leer -->
     <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20","padding":{"top":"0","bottom":"0"}}},"layout":{"type":"flex","orientation":"vertical"}} -->
     <div class="wp-block-group" style="padding-top:0;padding-bottom:0; display:flex; flex-direction:column;">
       <!-- wp:paragraph -->
-      <p>Text hier einfügen …</p>
+      <p>Hier Text einfügen …</p>
       <!-- /wp:paragraph -->
 
       <!-- wp:paragraph -->
-      <p>Text hier einfügen …</p>
+      <p>Hier Text einfügen …</p>
       <!-- /wp:paragraph -->
     </div>
     <!-- /wp:group -->
@@ -65,5 +65,5 @@
   </div>
   <!-- /wp:group -->
 
-</main>
+</div>
 <!-- /wp:group -->
