@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: section contant
+ * Title: section contact
  * Slug: propvisionx/section-contact
  * Categories: content
  *

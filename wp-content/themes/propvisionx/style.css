@@ -133,3 +133,21 @@ footer hr.wp-block-separator {
 .contact-slider {
     width: 100%;
 }
+
+.contact-slider .wp-block-media-text {
+    grid-template-columns: 1fr 2fr;
+    grid-gap: var(--wp--preset--spacing--40);
+}
+
+.contact-slider .wp-block-media-text > * {
+    padding: 0;
+    align-self: flex-start;
+}
+
+.contact-slider .wp-block-media-text__content > * {
+    margin: 0;
+}
+
+.contact-slider p {
+    margin-top: var(--wp--preset--spacing--20) !important;
+}
