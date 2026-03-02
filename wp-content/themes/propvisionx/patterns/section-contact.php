@@ -10,7 +10,7 @@
 ?>
 
 <!-- wp:group {"metadata":{"categories":["content"],"patternName":"propvisionx/section-layout","name":"Section Contact"},"className":"section-contact","style":{"spacing":{"padding":{"top":"var:preset|spacing|100","bottom":"var:preset|spacing|100","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"margin":{"top":"0","bottom":"0"},"blockGap":"0"}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--100);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--100);padding-left:var(--wp--preset--spacing--40)"><!-- wp:heading {"metadata":{"name":"Titel"},"className":"section-title","style":{"layout":{"columnSpan":2}}} -->
+<div class="wp-block-group section-contact" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--100);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--100);padding-left:var(--wp--preset--spacing--40)"><!-- wp:heading {"metadata":{"name":"Titel"},"className":"section-title","style":{"layout":{"columnSpan":2}}} -->
 <h2 class="wp-block-heading section-title">Das Team</h2>
 <!-- /wp:heading -->
 
