@@ -115,6 +115,15 @@ footer hr.wp-block-separator {
 }
 
 .section-subtitle {
-    color: var(--wp--preset--color--grey-1);
+    color: var(--wp--preset--color--grey-2);
+    font-size: var(--wp--preset--font-size--large);
+    font-weight: 500;
     font-style: italic;
+}
+
+
+/* contact slider */
+
+.contact-slider {
+    width: 100%;
 }
