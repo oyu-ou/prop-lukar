@@ -14,7 +14,7 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 :root {
     font-family: 'Exo 2', sans-serif;
-    --layout-width: 1280px;
+    --layout-width: calc(1240px + var(--wp--preset--spacing--40) * 2);
 }
 
 html {
