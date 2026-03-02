@@ -24,6 +24,11 @@
 					"slug": "grey-1"
 				},
 				{
+					"color": "#bbbbbb",
+					"name": "grey-2",
+					"slug": "grey-2"
+				},
+				{
 					"color": "#02567B",
 					"name": "Accent 1",
 					"slug": "primary"
