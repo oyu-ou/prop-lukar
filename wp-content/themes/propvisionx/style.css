@@ -14,7 +14,6 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 :root {
     font-family: 'Exo 2', sans-serif;
-    --layout-width: calc(1240px + var(--wp--preset--spacing--40) * 2);
 }
 
 html {
@@ -24,8 +23,7 @@ html {
 
 header > *,
 footer > * {
-    max-width: var(--layout-width);
-    padding: 0 var(--wp--preset--spacing--40);
+    max-width: var(--wp--style--global--content-size);
     margin: auto;
 }
 
@@ -33,7 +31,7 @@ header {
     position: fixed;
     top: 0;
     width: 100%;
-    padding: var(--wp--preset--spacing--20) 0;
+    padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--40);
     background-color: var(--wp--preset--color--white);
     z-index: 100;
 }
@@ -42,7 +40,7 @@ header {
     }
 
 footer {
-    padding: var(--wp--preset--spacing--40) 0;
+    padding: var(--wp--preset--spacing--40);
     background-color: var(--wp--preset--color--black);
 }
 
