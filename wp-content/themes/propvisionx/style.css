@@ -37,6 +37,9 @@ header {
     background-color: var(--wp--preset--color--white);
     z-index: 100;
 }
+    header ul {
+        grid-gap: 2rem !important;
+    }
 
 footer {
     padding: var(--wp--preset--spacing--40) 0;
