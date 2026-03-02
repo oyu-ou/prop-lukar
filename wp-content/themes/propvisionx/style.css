@@ -106,18 +106,24 @@ footer hr.wp-block-separator {
 /* section */
 
 .section-title,
-.section-subtitle {
+.section-subtitle,
+.section-headlines > * {
     color: var(--wp--preset--color--black);
     font-size: var(--wp--preset--font-size--x-large);
     font-style: normal;
     font-weight: 700;
     line-height: 1.2;
+    letter-spacing: -0.03px;
+}
+
+.section-subtitle,
+.section-headlines > * {
+    font-size: var(--wp--preset--font-size--large);
+    font-weight: 400;
 }
 
 .section-subtitle {
     color: var(--wp--preset--color--grey-2);
-    font-size: var(--wp--preset--font-size--large);
-    font-weight: 500;
     font-style: italic;
 }
 
