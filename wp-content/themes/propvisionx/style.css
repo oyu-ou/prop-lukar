@@ -21,6 +21,14 @@ html {
     padding: 0 !important;
 }
 
+p,
+span {
+    font-size: var(--wp--preset--font-size--medium);
+    font-size: var(--wp--preset--font-size--regular);
+    line-height: 1.2;
+    font-weight: lighter; /* must be light */
+}
+
 header > *,
 footer > * {
     max-width: var(--wp--style--global--content-size);
@@ -35,9 +43,21 @@ header {
     background-color: var(--wp--preset--color--white);
     z-index: 100;
 }
-    header ul {
-        grid-gap: 2rem !important;
+    .logo {
+        width: 13rem;
     }
+
+    header nav {
+        height: 100%;
+    }
+
+        header ul {
+            grid-gap: 2rem !important;
+        }
+        
+            header ul span {
+                font-size: var(--wp--preset--font-size--regular) !important;
+            }
 
 footer {
     padding: var(--wp--preset--spacing--40);
@@ -109,7 +129,7 @@ footer hr.wp-block-separator {
 .section-subtitle,
 .section-headlines > * {
     color: var(--wp--preset--color--black);
-    font-size: var(--wp--preset--font-size--large);
+    font-size: var(--wp--preset--font-size--x-large);
     font-style: normal;
     font-weight: 700;
     line-height: 1.2;
@@ -118,8 +138,8 @@ footer hr.wp-block-separator {
 
 .section-subtitle,
 .section-headlines > * {
-    font-size: var(--wp--preset--font-size--medium);
-    font-weight: 400;
+    font-size: var(--wp--preset--font-size--large);
+    font-weight: 500;
 }
 
 .section-subtitle {

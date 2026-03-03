@@ -88,7 +88,7 @@
 				},
 				{
 					"fluid": {
-						"max": "1rem",
+						"max": "1.125rem",
 						"min": "0.875rem"
 					},
 					"name": "Regular",
@@ -98,7 +98,7 @@
 				{
 					"fluid": {
 						"max": "1.25rem",
-						"min": "1rem"
+						"min": "0.875rem"
 					},
 					"name": "Medium",
 					"size": "1.25rem",
@@ -106,7 +106,7 @@
 				},
 				{
 					"fluid": {
-						"max": "1.75rem",
+						"max": "1.5rem",
 						"min": "1rem"
 					},
 					"name": "Large",
@@ -115,7 +115,7 @@
 				},
 				{
 					"fluid": {
-						"max": "2.5rem",
+						"max": "2.25rem",
 						"min": "1.125rem"
 					},
 					"name": "Extra Large",
