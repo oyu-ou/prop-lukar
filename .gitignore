@@ -79,3 +79,9 @@ dw_php_codehinting.config
 !/wp-content/themes
 /wp-content/themes/*
 !/wp-content/themes/propvisionx
+
+# add exception for own plugins
+!/wp-content/plugins
+/wp-content/plugins/*
+!/wp-content/plugins/navigation-text-block
+/wp-content/plugins/navigation-text-block/node_modules/*
