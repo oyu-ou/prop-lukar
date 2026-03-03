@@ -9,22 +9,20 @@
  */
 ?>
 
-<!-- wp:group {"metadata":{"categories":["content"],"patternName":"propvisionx/section-layout","name":"Section Contact"},"className":"section-contact","style":{"spacing":{"padding":{"top":"var:preset|spacing|100","bottom":"var:preset|spacing|100","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"margin":{"top":"0","bottom":"0"},"blockGap":"0"}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"categories":["content"],"patternName":"propvisionx/section-contact","name":"Section Contact"},"className":"section-contact","style":{"spacing":{"padding":{"top":"var:preset|spacing|100","bottom":"var:preset|spacing|100","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"margin":{"top":"0","bottom":"0"},"blockGap":"0"}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group section-contact" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--100);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--100);padding-left:var(--wp--preset--spacing--40)"><!-- wp:heading {"metadata":{"name":"Titel"},"className":"section-title","style":{"layout":{"columnSpan":2}}} -->
-<h2 class="wp-block-heading section-title">Das Team</h2>
+<h2 class="wp-block-heading section-title">Titel</h2>
 <!-- /wp:heading -->
 
 <!-- wp:group {"metadata":{"name":"Section Content"},"style":{"spacing":{"blockGap":"var:preset|spacing|40","margin":{"top":"0"}}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":null}} -->
 <div class="wp-block-group" style="margin-top:0"><!-- wp:group {"metadata":{"name":"Links"},"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
-<div class="wp-block-group"><!-- wp:group {"metadata":{"name":"Überschriften"},"className":"section-headlines","layout":{"type":"flex","orientation":"vertical"}} -->
-<div class="wp-block-group section-headlines"><!-- wp:heading {"level":3,"metadata":{"name":"Überschrift 1"}} -->
-<h3 class="wp-block-heading">Eingespielt.</h3>
+<div class="wp-block-group"><!-- wp:heading {"level":3,"metadata":{"name":"Untertitel"},"className":"section-subtitle"} -->
+<h3 class="wp-block-heading section-subtitle">Sub-Titel</h3>
 <!-- /wp:heading -->
 
-<!-- wp:heading {"level":3,"metadata":{"name":"Überschrift 2"}} -->
-<h3 class="wp-block-heading">Erfahren.</h3>
+<!-- wp:heading {"level":3,"metadata":{"name":"Untertitel"},"className":"section-subtitle"} -->
+<h3 class="wp-block-heading section-subtitle">Sub-Titel</h3>
 <!-- /wp:heading --></div>
-<!-- /wp:group --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"metadata":{"name":"Rechts"},"className":"contact_slider-container","style":{"spacing":{"blockGap":"var:preset|spacing|20","padding":{"top":"0","bottom":"0"}},"layout":{"columnSpan":2,"rowSpan":1}},"layout":{"type":"flex","orientation":"vertical"}} -->
@@ -36,11 +34,11 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"placeholder":"Inhalt …"} -->
-<p></p>
+<p>Text</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"placeholder":"Inhalt …"} -->
-<p></p>
+<p>Text</p>
 <!-- /wp:paragraph --></div></div>
 <!-- /wp:media-text --></div>
 <!-- /wp:cb/slide-v2 -->
