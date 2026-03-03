@@ -30,7 +30,7 @@ footer > * {
 header {
     position: fixed;
     top: 0;
-    width: 100%;
+    width: calc(100% - var(--wp--preset--spacing--40) - var(--wp--preset--spacing--40));
     padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--40);
     background-color: var(--wp--preset--color--white);
     z-index: 100;
@@ -130,9 +130,8 @@ footer hr.wp-block-separator {
 
 /* contact slider */
 
-.section-contact .section-headlines > * {
-    color: var(--wp--preset--color--grey-2);
-    font-style: italic;
+.section-contact div:has(.section-subtitle) {
+    grid-gap: unset;
 }
 
 .contact_slider {
