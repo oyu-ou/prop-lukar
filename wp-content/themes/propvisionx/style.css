@@ -22,7 +22,8 @@ html {
 }
 
 p,
-a {
+a,
+.ntb-nav-counter {
     font-size: var(--wp--preset--font-size--medium);
     font-size: var(--wp--preset--font-size--regular);
     line-height: 1.2;
@@ -147,7 +148,9 @@ footer hr.wp-block-separator {
 }
 
 .section-subtitle,
-.section-headlines > * {
+.section-headlines > *,
+.navigation-text-item__title,
+.ntb-nav-title {
     font-size: var(--wp--preset--font-size--large);
     font-weight: 500;
 }
