@@ -67,48 +67,9 @@
             navEntries.push( { entry: entry, item: item } );
         } );
 
-        // ── 2. Sticky logic ──────────────────────────────────────────
-        // Three states:
-        //   'before' → nav is in normal flow, scrolls with page
-        //   'fixed'  → nav is fixed at viewport center, placeholder holds the space
-        //   'after'  → block end reached, nav is absolute at bottom of block
-
-        let currentState = 'before';
-
-        function updateStickyState() {
-            const blockRect  = block.getBoundingClientRect();
-            const navHeight  = nav.offsetHeight;
-            const viewportH  = window.innerHeight;
-            const stickyTop  = ( viewportH - navHeight ) / 2;
-
-            const shouldBeFixed = blockRect.top    <= stickyTop;
-            const shouldBeAfter = blockRect.bottom <= stickyTop + navHeight;
-
-            if ( ! shouldBeFixed && currentState !== 'before' ) {
-                // Before sticky zone: nav in normal flow
-                currentState       = 'before';
-                nav.classList.remove('nav-sticky');
-                nav.style.position = 'relative';
-            } else if ( shouldBeAfter && currentState !== 'after' ) {
-                // Block end reached: anchor nav to bottom of block
-                currentState       = 'after';
-                nav.classList.remove('nav-sticky');
-                nav.style.position = 'relative';
-            } else if ( shouldBeFixed && ! shouldBeAfter && currentState !== 'fixed' ) {
-                // Inside sticky zone: fix nav at viewport center
-                currentState       = 'fixed';
-                nav.classList.add('nav-sticky');
-                nav.style.position = 'sticky';
-            }
-        }
-
         block.style.position = 'relative';
 
-        window.addEventListener( 'scroll', updateStickyState, { passive: true } );
-        window.addEventListener( 'resize', updateStickyState, { passive: true } );
-        updateStickyState();
-
-        // ── 4. Highlight active nav entry on scroll ──────────────────
+        // ── 3. Highlight active nav entry on scroll ──────────────────
         // Entry becomes active when the item reaches the viewport center
         if ( 'IntersectionObserver' in window ) {
             const observer = new IntersectionObserver( function ( entries ) {
