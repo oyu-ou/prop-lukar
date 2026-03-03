@@ -34,6 +34,11 @@ a,
 
 main > .entry-content > * {
     padding: 0 var(--wp--preset--spacing--40);
+    padding-top: var(--wp--preset--spacing--100);
+}
+
+main > .entry-content > *:last-of-type {
+    padding-bottom: var(--wp--preset--spacing--100);
 }
 
 header > *,
@@ -216,7 +221,7 @@ footer hr.wp-block-separator {
                 transform: translate(-50%, 0);
                 padding: .375rem .25rem;
                 border-radius: 3rem;
-                background-color: #00000020;
+                background-color: #00000010;
             }
 
             .contact_slider .swiper-pagination .swiper-pagination-bullet {
@@ -231,3 +236,25 @@ footer hr.wp-block-separator {
                 border-radius: .25rem;
                 opacity: .5!important;
             }
+
+
+/* navigtaion text block */
+
+.navigation-text-block > * {
+    padding: 0;
+    width: calc((var(--wp--style--global--content-size) - var(--wp--preset--spacing--40)) / 2) !important;
+    flex-basis: unset !important;
+}
+
+.navigation-text-block .navigation-text-block__nav-placeholder,
+.navigation-text-block .navigation-text-block__nav {
+    margin-right: calc(var(--wp--preset--spacing--40) / 2);
+    left: unset !important;
+    border: none !important;
+    top: 50% !important;
+    transform: translate(0, -50%);
+}
+
+.navigation-text-block .navigation-text-block__content {
+    margin-left: calc(var(--wp--preset--spacing--40) / 2);
+}
