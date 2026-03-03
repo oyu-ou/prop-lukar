@@ -242,17 +242,17 @@ footer hr.wp-block-separator {
 
 .navigation-text-block > * {
     padding: 0;
-    width: calc((var(--wp--style--global--content-size) - var(--wp--preset--spacing--40)) / 2) !important;
+    max-width: calc((var(--wp--style--global--content-size) - var(--wp--preset--spacing--40)) / 2) !important;
+    width: calc((100% - var(--wp--preset--spacing--40)) / 2) !important;
     flex-basis: unset !important;
 }
 
-.navigation-text-block .navigation-text-block__nav-placeholder,
 .navigation-text-block .navigation-text-block__nav {
+    position: sticky !important;
     margin-right: calc(var(--wp--preset--spacing--40) / 2);
     left: unset !important;
     border: none !important;
-    top: 50% !important;
-    transform: translate(0, -50%);
+    top: var(--wp--preset--spacing--100);
 }
 
 .navigation-text-block .navigation-text-block__content {
