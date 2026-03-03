@@ -24,7 +24,6 @@ html {
 p,
 a,
 .ntb-nav-counter {
-    font-size: var(--wp--preset--font-size--medium);
     font-size: var(--wp--preset--font-size--regular);
     line-height: 1.2;
     font-weight: lighter; /* must be light */
@@ -236,25 +235,3 @@ footer hr.wp-block-separator {
                 border-radius: .25rem;
                 opacity: .5!important;
             }
-
-
-/* navigtaion text block */
-
-.navigation-text-block > * {
-    padding: 0;
-    max-width: calc((var(--wp--style--global--content-size) - var(--wp--preset--spacing--40)) / 2) !important;
-    width: calc((100% - var(--wp--preset--spacing--40)) / 2) !important;
-    flex-basis: unset !important;
-}
-
-.navigation-text-block .navigation-text-block__nav {
-    position: sticky !important;
-    margin-right: calc(var(--wp--preset--spacing--40) / 2);
-    left: unset !important;
-    border: none !important;
-    top: var(--wp--preset--spacing--100);
-}
-
-.navigation-text-block .navigation-text-block__content {
-    margin-left: calc(var(--wp--preset--spacing--40) / 2);
-}
