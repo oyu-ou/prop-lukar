@@ -11,6 +11,6 @@
  */
 ?>
 
-<!-- wp:image {"className":"logo","sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full logo"><img src="<?php echo esc_url( get_parent_theme_file_uri( 'assets/img/logo-propvisionx.webp' ) ); ?>" alt="" /></figure>
+<!-- wp:image {"className":"logo","sizeSlug":"full","linkDestination":"custom","lightbox":{"enabled":false}} -->
+<figure class="wp-block-image size-full logo"><a href="<?php echo home_url(); ?>"><img src="<?php echo esc_url( get_parent_theme_file_uri( 'assets/img/logo-propvisionx.webp' ) ); ?>" alt="" /></a></figure>
 <!-- /wp:image -->
