@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "navigation-text-block/navigation-text-item",
+  "version": "1.0.0",
+  "title": "Navigation Text Item",
+  "category": "design",
+  "icon": "editor-ul",
+  "description": "A single section with a navigation title and arbitrary content.",
+  "textdomain": "navigation-text-block",
+  "parent": [
+    "navigation-text-block/navigation-text"
+  ],
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "allowedBlocks": [
+    "core/paragraph",
+    "core/heading",
+    "core/list",
+    "core/image",
+    "core/gallery",
+    "core/file",
+    "core/media-text",
+    "core/spacer"
+  ],
+  "attributes": {
+    "navigationTitle": {
+      "type": "string",
+      "default": ""
+    },
+    "headingVisibility": {
+      "type": "string",
+      "default": "always"
+    }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "navigation-text-block/navigation-text",
+  "version": "1.0.0",
+  "title": "Navigation Text",
+  "category": "design",
+  "icon": "list-view",
+  "description": "Zweispaltiger Block mit fixierter Navigation und scrollbarem Inhalt.",
+  "textdomain": "navigation-text-block",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "attributes": {
+    "counterType": {
+      "type": "string",
+      "default": "numbers"
+    }
+  },
+  "allowedBlocks": [
+    "navigation-text-block/navigation-text-item"
+  ],
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  }
+}
