@@ -22,11 +22,17 @@ html {
 }
 
 p,
-span {
+a {
     font-size: var(--wp--preset--font-size--medium);
     font-size: var(--wp--preset--font-size--regular);
     line-height: 1.2;
     font-weight: lighter; /* must be light */
+    margin: 0 !important;
+    margin-top: var(--wp--preset--spacing--10) !important;
+}
+
+main > .entry-content > * {
+    padding: 0 var(--wp--preset--spacing--40);
 }
 
 header > *,
@@ -67,7 +73,7 @@ footer {
     footer span,
     footer p,
     footer a {
-        font-size: calc(var(--wp--preset--font-size--regular) - 1px) !important;
+        font-size: calc(var(--wp--preset--font-size--small) + 1px) !important;
         color: var(--wp--preset--color--white) !important;
     }
 
@@ -75,8 +81,12 @@ footer {
         margin: 0;
     }
 
+    .footer-bottom .wp-block-column {
+        align-self: flex-end;
+    }
+
         .footer-bottom ul {
-            grid-gap: var(--wp--preset--spacing--10);
+            grid-gap: 0;
         }
 
         .footer-bottom span {
