@@ -23,14 +23,7 @@
 
         if ( ! navInner || ! nav || items.length === 0 ) return;
 
-        // ── 1. Create placeholder to preserve nav width in flex flow ──
-        // Prevents the content area from expanding left when the nav
-        // switches to position:fixed.
-        const navPlaceholder = document.createElement( 'div' );
-        navPlaceholder.className = 'navigation-text-block__nav-placeholder';
-        //nav.parentNode.insertBefore( navPlaceholder, nav );
-
-        // ── 2. Build navigation ──────────────────────────────────────
+        // ── 1. Build navigation ──────────────────────────────────────
         const navEntries = [];
 
         items.forEach( function ( item, index ) {
@@ -74,7 +67,7 @@
             navEntries.push( { entry: entry, item: item } );
         } );
 
-        // ── 3. Sticky logic ──────────────────────────────────────────
+        // ── 2. Sticky logic ──────────────────────────────────────────
         // Three states:
         //   'before' → nav is in normal flow, scrolls with page
         //   'fixed'  → nav is fixed at viewport center, placeholder holds the space
@@ -84,14 +77,9 @@
 
         function updateStickyState() {
             const blockRect  = block.getBoundingClientRect();
-            const navWidth   = navPlaceholder.offsetWidth || nav.offsetWidth;
             const navHeight  = nav.offsetHeight;
             const viewportH  = window.innerHeight;
             const stickyTop  = ( viewportH - navHeight ) / 2;
-
-            // Keep placeholder width in sync with nav
-            navPlaceholder.style.width     = '100%';
-            navPlaceholder.style.flexBasis = '50%';
 
             const shouldBeFixed = blockRect.top    <= stickyTop;
             const shouldBeAfter = blockRect.bottom <= stickyTop + navHeight;
@@ -100,44 +88,19 @@
                 // Before sticky zone: nav in normal flow
                 currentState       = 'before';
                 nav.classList.remove('nav-sticky');
-                /*nav.style.position = 'relative';
-                nav.style.top      = '';
-                nav.style.bottom   = '';
-                nav.style.width    = '';
-                nav.style.left     = '';
-                navPlaceholder.style.display = 'none';*/
-
+                nav.style.position = 'relative';
             } else if ( shouldBeAfter && currentState !== 'after' ) {
                 // Block end reached: anchor nav to bottom of block
                 currentState       = 'after';
                 nav.classList.remove('nav-sticky');
-                /*nav.style.position = 'absolute';
-                nav.style.top      = 'auto';
-                nav.style.bottom   = '0';
-                nav.style.left     = '0';
-                nav.style.width    = navWidth + 'px';
-                navPlaceholder.style.display = 'block';*/
-
+                nav.style.position = 'relative';
             } else if ( shouldBeFixed && ! shouldBeAfter && currentState !== 'fixed' ) {
                 // Inside sticky zone: fix nav at viewport center
                 currentState       = 'fixed';
                 nav.classList.add('nav-sticky');
-                /*nav.style.position = 'fixed';
-                nav.style.top      = stickyTop + 'px';
-                nav.style.bottom   = 'auto';
-                nav.style.left     = navPlaceholder.getBoundingClientRect().left + 'px';
-                nav.style.width    = navWidth + 'px';
-                navPlaceholder.style.display = 'block';*/
-            }
-
-            // Continuously update left position while fixed (handles resize)
-            if ( currentState === 'fixed' ) {
-                //nav.style.left = navPlaceholder.getBoundingClientRect().left + 'px';
+                nav.style.position = 'sticky';
             }
         }
-
-        // Hide placeholder initially
-        navPlaceholder.style.display = 'none';
 
         block.style.position = 'relative';
 
