@@ -12,6 +12,49 @@ License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
 
+@font-face {
+    font-family: "Exo 2";
+    font-style: normal;
+    src: url(./assets/fonts/Exo2-VariableFont_wght.ttf) format('truetype');
+    font-weight: 300;
+}
+
+
+@font-face {
+    font-family: "Exo 2";
+    font-style: normal;
+    src: url(./assets/fonts/Exo2-VariableFont_wght.ttf) format('truetype');
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: "Exo 2";
+    font-style: normal;
+    src: url(./assets/fonts/Exo2-VariableFont_wght.ttf) format('truetype');
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: "Exo 2";
+    font-style: italic;
+    src: url(./assets/fonts/Exo2-Italic-VariableFont_wght.ttf) format('truetype');
+    font-weight: 300;
+}
+
+@font-face {
+    font-family: "Exo 2";
+    font-style: italic;
+    src: url(./assets/fonts/Exo2-Italic-VariableFont_wght.ttf) format('truetype');
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: "Exo 2";
+    font-style: italic;
+    src: url(./assets/fonts/Exo2-Italic-VariableFont_wght.ttf) format('truetype');
+    font-weight: 700;
+}
+
 :root {
     font-family: 'Exo 2', sans-serif;
 
@@ -239,3 +282,8 @@ footer hr.wp-block-separator {
                 border-radius: .25rem;
                 opacity: .5!important;
             }
+
+
+            .navigation-text-block__nav {
+    top: calc((100dvh - "hohe") / 2);
+}
