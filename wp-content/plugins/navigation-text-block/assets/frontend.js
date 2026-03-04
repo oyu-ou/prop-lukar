@@ -19,14 +19,9 @@
         const counterType = block.dataset.counterType || 'numbers';
         const items       = block.querySelectorAll( '.navigation-text-item' );
         const nav         = block.querySelector( '.navigation-text-block__nav' );
-        const navHeight   = nav.offsetHeight;
         const navInner    = block.querySelector( '.navigation-text-block__nav-inner' );
 
         if ( ! navInner || ! nav || items.length === 0 ) return;
-
-        // Set some information
-        nav.style.top      = `calc((100vh - ${navHeight}px) / 2)`;
-        nav.style.position = 'sticky';
 
         // ── 1. Build navigation ──────────────────────────────────────
         const navEntries = [];
@@ -73,6 +68,11 @@
         } );
 
         block.style.position = 'relative';
+
+        // Set some information
+        const navHeight   = nav.offsetHeight;
+        nav.style.top      = 'calc((100vh - ' + navHeight + 'px) / 2)';
+        nav.style.position = 'sticky';
 
         // ── 2. Highlight active nav entry on scroll ──────────────────
         // Entry becomes active when the item reaches the viewport center
