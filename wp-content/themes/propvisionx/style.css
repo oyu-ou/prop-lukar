@@ -72,6 +72,9 @@ html {
     padding: 0 !important;
 }
 
+main {
+    min-height: 100dvh;
+}
 
 :root :where(.is-layout-flow) > *,
 :where(.wp-site-blocks) > * {
@@ -90,7 +93,8 @@ html {
     text-decoration: none;
 }
 
-main > .entry-content > * {
+main > .entry-content > *,
+.wp-block-post-title {
     padding: 0 var(--wp--preset--spacing--40);
     padding-top: var(--wp--preset--spacing--100);
 }
@@ -112,7 +116,7 @@ main > .entry-content > p {
 }
 
 .wp-block-post-title {
-    padding-top: var(--wp--preset--spacing--100);
+    max-width: calc(var(--wp--style--global--content-size) + var(--wp--preset--spacing--40) + var(--wp--preset--spacing--40));
 }
 
 a {
