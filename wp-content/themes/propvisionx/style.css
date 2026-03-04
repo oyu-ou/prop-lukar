@@ -380,3 +380,10 @@ footer hr.wp-block-separator {
         order: 2;
     }
 }
+
+@media (max-width: 600px) {
+    .contact_slider .wp-block-media-text__media {
+        width: calc(100% / 3);
+        padding-top: calc(125% / 3);
+    }
+}
