@@ -15,7 +15,39 @@
     padding: 0;
     max-width: calc((var(--wp--style--global--content-size) - var(--wp--preset--spacing--40)) / 2) !important;
     width: calc((100% - var(--wp--preset--spacing--40)) / 2) !important;
-    flex-basis: unset !important;
+}
+
+.wp-site-blocks .navigation-text-block h3,
+.wp-site-blocks .navigation-text-block p,
+.wp-site-blocks .navigation-text-block span,
+.wp-site-blocks .navigation-text-block a {
+    margin: 0 !important;
+    color: var(--wp--preset--color--black);
+    text-decoration: none;
+}
+
+.wp-site-blocks .navigation-text-block__nav .navigation-text-block__nav-entry,
+.wp-site-blocks .navigation-text-item__header {
+    display: flex;
+    align-items: flex-start;
+    height: var(--wp--preset--spacing--40);
+    margin-bottom: var(--wp--preset--spacing--20) !important;
+}
+
+.navigation-text-block__nav-entry,
+.navigation-text-item {
+    transition: all 0.15s ease;
+    opacity: 0.3;
+}
+
+.navigation-text-block__nav-entry.is-active,
+.navigation-text-item.is-active {
+    opacity: 1;
+}
+
+.ntb-nav-title,
+.navigation-text-item__title {
+    line-height: var(--line-height-fit);
 }
 
 /* nav */
@@ -23,9 +55,7 @@
 .navigation-text-block__nav {
     position: sticky !important;
     margin-right: calc(var(--wp--preset--spacing--40) / 2);
-    border: none !important;
     top: var(--wp--preset--spacing--100);
-    z-index: 10;
 }
 
 .navigation-text-block__nav-inner {
@@ -34,29 +64,11 @@
 }
 
 .navigation-text-block__nav-entry {
-    display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin: 0 !important;
-    margin-bottom: var(--wp--preset--spacing--20) !important;
-    cursor: pointer;
-    text-decoration: none;
-    transition: all 0.15s ease;
-    opacity: 0.3;
 }
 
-.navigation-text-block__nav-entry:last-of-type {
+.wp-site-blocks .navigation-text-block__nav .navigation-text-block__nav-entry:last-of-type {
     margin-bottom: 0 !important;
-}
-
-.navigation-text-block__nav-entry.is-active {
-    opacity: 1;
-}
-
-.ntb-nav-counter,
-.ntb-nav-title {
-    color: var(--wp--preset--color--black);
-    margin: 0 !important;
 }
 
 .ntb-nav-title {
@@ -84,11 +96,6 @@
 
 .navigation-text-item__counter {
     display: none;
-}
-
-.navigation-text-item__title {
-    margin: 0;
-    margin-bottom: var(--wp--preset--spacing--20);
 }
 
 @media (max-width: 768px) {
