@@ -85,3 +85,5 @@ dw_php_codehinting.config
 /wp-content/plugins/*
 !/wp-content/plugins/navigation-text-block
 /wp-content/plugins/navigation-text-block/node_modules/*
+!/wp-content/plugins/product-cta-block
+/wp-content/plugins/product-cta-block/node_modules/*
