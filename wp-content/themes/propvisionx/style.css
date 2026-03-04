@@ -372,6 +372,20 @@ footer hr.wp-block-separator {
         flex-direction: column;
     }
 
+    .wp-block-navigation__container {
+        width: 100% !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+
+    header > .wp-block-columns {
+        flex-direction: row;
+    }
+
+    header > .wp-block-columns:not(.is-not-stacked-on-mobile)>.wp-block-column {
+        flex-basis: auto !important;
+    }
+
     footer .left,
     footer .right {
         align-items: flex-start;
