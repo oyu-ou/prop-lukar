@@ -5,14 +5,59 @@
 /* ── Wrapper & Sticky Container ── */
 .pcta-wrapper {
     position: relative;
+    padding: 0 !important;
 }
 
 .pcta-sticky-container {
-    height: 80vh;
+    height: 100dvh;
+    background-color: var(--wp--preset--color--black);
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
+}
+
+.pcta-button-wrap {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, 0);
+    padding-bottom: var(--wp--preset--spacing--100);
+}
+
+.pcta-button::before {
+    content: "";
+    position: relative;
+    width: 1rem;
+    height: 1rem;
+    margin-left: var(--wp--preset--spacing--10);
+    background-image: var(--icon--button-arrow);
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.pcta-button {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    background-color: var(--wp--preset--color--white);
+    color: var(--wp--preset--color--black);
+    padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--40);
+    font-size: calc(var(--wp--preset--font-size--small) + 1px) Im !important;
+    border: 1px var(--wp--preset--color--black) solid;
+    transition: var(--transition);
+}
+
+.pcta-button::after {
+    content: none;
+}
+
+.pcta-button:hover {
+    filter: invert(1);
+}
+
+.pcta-button:active {
+    transform: translateY(0);
 }
 
 /* Keep sticky during animation */
@@ -38,8 +83,7 @@
 
 .pcta-img {
     position: absolute;
-    width: 400px;
-    height: 400px;
+    width: clamp(400px, 40dvw, 600px);
     overflow: hidden;
     transition: transform 0.05s linear, opacity 0.3s ease;
     will-change: transform;
@@ -102,8 +146,9 @@
     text-align: center;
     opacity: 0;
     z-index: 10;
-    transition: opacity 0.4s ease;
+    transition: var(--transition);
     pointer-events: none;
+    filter: invert(1);
 }
 
 .pcta-content.is-visible {
@@ -112,52 +157,12 @@
 }
 
 .pcta-content-image img {
-    width: 175px;
-}
-
-.pcta-content-text {
-    line-height: 1.6;
-}
-
-/* ── Button ── */
-.pcta-button-wrap {
-    /* Outside the sticky container – appears after the animated area */
-    display: flex;
-    justify-content: center;
-    padding: 24px 20px 40px;
-}
-
-.pcta-button {
-    display: inline-block;
-    background: #1d4ed8;
-    color: white;
-    text-decoration: none;
-    padding: 14px 40px;
-    border-radius: 6px;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-    box-shadow: 0 4px 16px rgba(29,78,216,0.35);
-}
-
-.pcta-button:hover {
-    background: #1e40af;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(29,78,216,0.45);
-}
-
-.pcta-button:active {
-    transform: translateY(0);
+    width: 10rem;
 }
 
 /* ── Responsive ── */
 @media (max-width: 600px) {
     .pcta-img {
-        width: 180px;
-        height: 180px;
-    }
-    .pcta-content {
-        width: 200px;
+        width: clamp(200px, 70dvw, 400px);
     }
 }
