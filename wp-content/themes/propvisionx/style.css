@@ -183,6 +183,8 @@ footer {
 
         footer .wp-block-columns {
             margin-bottom: var(--wp--preset--spacing--10);
+            gap: unset;
+            grid-gap: var(--wp--preset--spacing--10);
         }
 
             footer .left {
@@ -199,7 +201,9 @@ footer {
 
                 
                 footer p,
-                footer a {
+                footer a,
+                                footer .blog-name,
+                footer .copyright-year {
                     font-size: calc(var(--wp--preset--font-size--small) + 1px) !important;
                     color: var(--wp--preset--color--grey-1) !important;
                     width: fit-content;
@@ -355,3 +359,24 @@ footer hr.wp-block-separator {
                 border-radius: .25rem;
                 opacity: .5!important;
             }
+
+
+
+@media (max-width: 768px) {
+    body .is-layout-grid {
+        display: flex;
+        flex-direction: column;
+    }
+
+    footer .left,
+    footer .right {
+        align-items: flex-start;
+        order: 1;
+    }
+
+    footer .center {
+        flex-direction: row;
+        justify-content: space-between;
+        order: 2;
+    }
+}
