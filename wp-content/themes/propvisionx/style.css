@@ -61,6 +61,8 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
     --line-height-regular: 1.2;
     --line-height-fit: 1;
     --line-height-small: 0.8;
+
+    --transition: all .3s ease;
 }
 
 html {
