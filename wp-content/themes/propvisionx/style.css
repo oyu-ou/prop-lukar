@@ -168,12 +168,12 @@ footer hr.wp-block-separator {
     font-style: italic;
 }
 
+.section-headlines {
+    gap: unset !important;
+}
+
 
 /* contact slider */
-
-.section-contact div:has(.section-subtitle) {
-    grid-gap: unset;
-}
 
 .contact_slider {
     width: 100%;
