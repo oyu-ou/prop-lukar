@@ -12,5 +12,6 @@
 ?>
 
 <!-- wp:paragraph {"align":"center"} -->
-<p class="has-text-align-center"><span class="blog-name"><?php echo get_bloginfo( 'name' ); ?></span> <span class="copyright-year">&copy; <?php echo date( 'Y' ); ?></span></p>
+<span class="blog-name"><?php echo get_bloginfo( 'name' ); ?></span>
+<span class="copyright-year">&copy; <?php echo date( 'Y' ); ?></span>
 <!-- /wp:paragraph -->
