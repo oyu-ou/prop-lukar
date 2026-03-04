@@ -68,14 +68,21 @@ html {
     padding: 0 !important;
 }
 
+
+:root :where(.is-layout-flow) > *,
+:where(.wp-site-blocks) > * {
+    margin-top: 0;
+}
+
 .wp-site-blocks p,
 .wp-site-blocks a,
 .ntb-nav-counter {
     font-size: var(--wp--preset--font-size--regular);
     line-height: var(--line-height-regular) !important;
-    font-weight: lighter; /* must be light */
+    font-weight: 300;
     margin: 0 !important;
     margin-top: var(--wp--preset--spacing--10) !important;
+    text-decoration: none;
 }
 
 main > .entry-content > * {
@@ -92,6 +99,8 @@ footer > * {
     max-width: var(--wp--style--global--content-size);
     margin: auto;
 }
+
+/* header */
 
 header {
     position: fixed;
@@ -117,34 +126,51 @@ header {
                 font-size: var(--wp--preset--font-size--regular) !important;
             }
 
+/* footer */
+
 footer {
     padding: var(--wp--preset--spacing--40);
     background-color: var(--wp--preset--color--black);
 }
 
-    footer span,
-    footer p,
-    footer a {
-        font-size: calc(var(--wp--preset--font-size--small) + 1px) !important;
-        color: var(--wp--preset--color--white) !important;
+    footer  .wp-block-column {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
     }
 
-    .footer-bottom {
-        margin: 0;
-    }
-
-    .footer-bottom .wp-block-column {
-        align-self: flex-end;
-    }
-
-        .footer-bottom ul {
-            grid-gap: 0;
+        footer .wp-block-columns {
+            margin-bottom: var(--wp--preset--spacing--10) !important;
         }
 
-        .footer-bottom span {
-            color: var(--wp--preset--color--grey-1) !important;
-        }
+            footer .left {
+                align-items: flex-start;
+            }
 
+            footer .right {
+                align-items: flex-end;
+            }
+
+            footer ul {
+            gap: unset !important;
+            }
+
+                footer span,
+                footer p,
+                footer a {
+                    font-size: calc(var(--wp--preset--font-size--small) + 1px) !important;
+                    color: var(--wp--preset--color--grey-1) !important;
+                    width: fit-content;
+                    font-weight: 300;
+                    margin: 0 !important;
+                    margin-top: var(--wp--preset--spacing--10) !important;
+                }
+
+                footer .blog-name,
+                footer .copyright-year {
+                    color: var(--wp--preset--color--white) !important;
+                }
 
 
 /* seperator */
@@ -287,8 +313,3 @@ footer hr.wp-block-separator {
                 border-radius: .25rem;
                 opacity: .5!important;
             }
-
-
-            .navigation-text-block__nav {
-    top: calc((100dvh - "hohe") / 2);
-}

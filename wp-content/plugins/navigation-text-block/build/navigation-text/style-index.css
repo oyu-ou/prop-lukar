@@ -23,7 +23,6 @@
 .wp-site-blocks .navigation-text-block a {
     margin: 0 !important;
     color: var(--wp--preset--color--black);
-    text-decoration: none;
 }
 
 .wp-site-blocks .navigation-text-block__nav .navigation-text-block__nav-entry,
