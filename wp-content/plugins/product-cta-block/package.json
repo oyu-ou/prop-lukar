@@ -1,0 +1,13 @@
+{
+  "name": "product-cta-block",
+  "version": "1.0.0",
+  "description": "Produkt Call-to-Action Gutenberg Block",
+  "scripts": {
+    "build":  "wp-scripts build src/index.js",
+    "start":  "wp-scripts start src/index.js",
+    "format": "wp-scripts format"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^27.0.0"
+  }
+}

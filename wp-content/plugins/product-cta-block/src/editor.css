@@ -1,0 +1,177 @@
+/* ───────────────────────────────────────────────
+   Product CTA Block – Editor Styles
+   ─────────────────────────────────────────────── */
+
+.pcta-editor-wrap {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f8f9fa;
+    border: 2px dashed #c3c4c7;
+    border-radius: 8px;
+    padding: 24px;
+}
+
+/* Triangular layout */
+.pcta-editor-triangle {
+    display: grid;
+    grid-template-areas:
+        "top    top"
+        "mid    mid"
+        "bottom bottom";
+    gap: 12px;
+    background: white;
+    border: 1px solid #e2e4e7;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.pcta-editor-row--top {
+    grid-area: top;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.pcta-editor-row--bottom {
+    grid-area: bottom;
+    display: flex;
+    justify-content: center;
+}
+
+.pcta-editor-row--bottom .pcta-editor-image-picker {
+    max-width: 280px;
+    width: 100%;
+}
+
+/* Internal content area */
+.pcta-editor-inner-content {
+    grid-area: mid;
+    background: #f0f6fc;
+    border: 2px solid #72aee6;
+    border-radius: 6px;
+    padding: 16px;
+    position: relative;
+}
+
+.pcta-editor-inner-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #2271b1;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+}
+
+/* Image picker */
+.pcta-editor-image-picker {
+    background: #fafafa;
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.pcta-editor-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #646970;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 8px 12px 4px;
+    margin: 0;
+    background: #f0f0f1;
+    border-bottom: 1px solid #dcdcde;
+}
+
+.pcta-editor-img-slot {
+    cursor: pointer;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+}
+
+.pcta-editor-img-slot:hover {
+    background: #f0f6fc;
+}
+
+.pcta-editor-img-slot img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+}
+
+.pcta-editor-img-slot .components-placeholder {
+    min-height: 120px;
+    margin: 0;
+}
+
+.pcta-editor-img-actions {
+    display: flex;
+    gap: 6px;
+    padding: 8px;
+    background: rgba(255,255,255,0.9);
+    width: 100%;
+    justify-content: center;
+}
+
+/* Content-Text */
+.pcta-editor-content-text {
+    min-height: 80px;
+    border: 1px dashed #c3c4c7;
+    border-radius: 4px;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    background: white;
+}
+
+.pcta-editor-content-text:empty::before {
+    content: 'Content-Text eingeben …';
+    color: #a7aaad;
+}
+
+/* Button preview */
+.pcta-editor-button-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 16px;
+    background: white;
+    border: 1px solid #e2e4e7;
+    border-radius: 8px;
+}
+
+.pcta-editor-button {
+    display: inline-block;
+    background: #1d4ed8;
+    color: white;
+    padding: 10px 28px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+.pcta-editor-button-url {
+    font-size: 11px;
+    color: #646970;
+}
+
+.pcta-url-wrap {
+    margin-top: 8px;
+}
+
+.pcta-url-wrap .components-base-control__label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+    display: block;
+}

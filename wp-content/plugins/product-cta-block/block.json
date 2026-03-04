@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "product-cta/block",
+  "version": "1.0.0",
+  "title": "Produkt - Call-to-Action",
+  "category": "media",
+  "icon": "format-gallery",
+  "description": "Drei Bilder öffnen sich beim Scrollen in ein Dreieck – mit Content und Button.",
+  "keywords": ["produkt", "cta", "bilder", "animation", "scroll"],
+  "textdomain": "product-cta-block",
+  "editorScript": "file:./build/index.js",
+  "editorStyle":  "file:./build/index.css",
+  "attributes": {
+    "image1":       { "type": "object",  "default": {} },
+    "image2":       { "type": "object",  "default": {} },
+    "image3":       { "type": "object",  "default": {} },
+    "contentImage": { "type": "object",  "default": {} },
+    "contentText":  { "type": "string",  "default": "" },
+    "buttonText":   { "type": "string",  "default": "Mehr erfahren" },
+    "buttonUrl":    { "type": "string",  "default": "" },
+    "buttonNewTab": { "type": "boolean", "default": false }
+  },
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  }
+}
