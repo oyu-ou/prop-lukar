@@ -63,6 +63,8 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
     --line-height-small: 0.8;
 
     --transition: all .3s ease;
+
+    --icon--button-arrow: url("data:image/svg+xml,%0A%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M19.256 13.5371H4.54297' stroke='black' stroke-width='0.85' stroke-miterlimit='10'/%3E%3Cpath d='M14.5215 8.7002L19.4575 13.5002L14.5215 18.3002' stroke='black' stroke-width='0.85' stroke-miterlimit='10'/%3E%3C/svg%3E%0A");
 }
 
 html {
@@ -78,7 +80,8 @@ html {
 
 .wp-site-blocks p,
 .wp-site-blocks a,
-.ntb-nav-counter {
+.ntb-nav-counter,
+.pcta-content-text {
     font-size: var(--wp--preset--font-size--regular);
     line-height: var(--line-height-regular) !important;
     font-weight: 300;
