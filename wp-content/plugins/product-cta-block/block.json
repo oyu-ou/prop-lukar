@@ -12,6 +12,7 @@
   "editorScript": "file:./build/index.js",
   "editorStyle":  "file:./build/index.css",
   "attributes": {
+    "anchor":       { "type": "string",  "default": "" },
     "image1":       { "type": "object",  "default": {} },
     "image2":       { "type": "object",  "default": {} },
     "image3":       { "type": "object",  "default": {} },
@@ -23,6 +24,7 @@
   },
   "supports": {
     "html": false,
-    "align": ["wide", "full"]
+    "align": ["wide", "full"],
+    "anchor": true
   }
 }

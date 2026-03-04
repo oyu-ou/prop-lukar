@@ -40,9 +40,12 @@ function product_cta_block_render( $attributes, $content ) {
     $cimg_url = esc_url( $contentImg['url'] ?? '' );
     $cimg_alt = esc_attr( $contentImg['alt'] ?? '' );
 
+    // Read and sanitize the anchor attribute
+    $anchor = ! empty( $attributes['anchor'] ) ? ' id="' . esc_attr( $attributes['anchor'] ) . '"' : '';
+
     ob_start();
     ?>
-    <div class="pcta-wrapper" data-pcta>
+    <div class="pcta-wrapper" data-pcta<?php echo $anchor; ?>>
         <div class="pcta-sticky-container">
             <div class="pcta-scene">
 
