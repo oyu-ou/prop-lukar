@@ -102,6 +102,28 @@ footer > * {
     margin: auto;
 }
 
+a {
+    position: relative;
+    color: inherit;
+    text-decoration: none;
+}
+
+a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 0px;
+    background-color: currentColor;
+    transform-origin: left;
+    transition: var(--transition);
+}
+
+a:hover::after {
+    width: 100%;
+}
+
 /* header */
 
 header {
@@ -125,7 +147,7 @@ header {
         }
         
             header ul span {
-                font-size: var(--wp--preset--font-size--regular) !important;
+                font-size: var(--wp--preset--font-size--small);
             }
 
 /* footer */
@@ -143,7 +165,7 @@ footer {
     }
 
         footer .wp-block-columns {
-            margin-bottom: var(--wp--preset--spacing--10) !important;
+            margin-bottom: var(--wp--preset--spacing--10);
         }
 
             footer .left {
@@ -155,23 +177,24 @@ footer {
             }
 
             footer ul {
-            gap: unset !important;
+                gap: unset !important;
             }
 
-                footer span,
+                
                 footer p,
                 footer a {
                     font-size: calc(var(--wp--preset--font-size--small) + 1px) !important;
                     color: var(--wp--preset--color--grey-1) !important;
                     width: fit-content;
-                    font-weight: 300;
-                    margin: 0 !important;
-                    margin-top: var(--wp--preset--spacing--10) !important;
                 }
 
+                footer a:hover,
                 footer .blog-name,
                 footer .copyright-year {
                     color: var(--wp--preset--color--white) !important;
+                    font-weight: 300;
+                    margin: 0 !important;
+                    margin-top: var(--wp--preset--spacing--10) !important;
                 }
 
 
@@ -307,7 +330,7 @@ footer hr.wp-block-separator {
                 width: .375rem;
                 height: .375rem;
                 margin: 0 .125rem !important;
-                transition: all 0.3s ease;
+                transition: var(--transition);
             }
             
             .contact_slider .swiper-pagination .swiper-pagination-bullet-active {
