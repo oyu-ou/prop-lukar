@@ -213,6 +213,11 @@ footer hr.wp-block-separator {
 
 .section-headlines {
     gap: unset !important;
+    align-items: flex-end;
+}
+
+.section-headlines > * {
+    text-align: right;
 }
 
 
