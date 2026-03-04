@@ -100,9 +100,19 @@ main > .entry-content > *:last-of-type {
 }
 
 header > *,
-footer > * {
+footer > *,
+main > .entry-content > *:not(.section):not(.section-contact):not(.navigation-text-block):not(.pcta-wrapper),
+.wp-block-post-title {
     max-width: var(--wp--style--global--content-size);
-    margin: auto;
+    margin: auto !important;
+}
+
+main > .entry-content > p {
+    padding-top: var(--wp--preset--spacing--20);
+}
+
+.wp-block-post-title {
+    padding-top: var(--wp--preset--spacing--100);
 }
 
 a {
