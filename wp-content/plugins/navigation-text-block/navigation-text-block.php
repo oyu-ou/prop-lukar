@@ -3,7 +3,7 @@
  * Plugin Name: Navigation Text Block
  * Description: A two-column block with a sticky navigation and scrollable content.
  * Version: 1.0.0
- * Author: Your Name
+ * Author: iconate Gesellschaft für Kommunikation und Medien mbH
  * Text Domain: navigation-text-block
  */
 
