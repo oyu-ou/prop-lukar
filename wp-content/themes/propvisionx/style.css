@@ -141,6 +141,10 @@ header {
         width: 13rem;
     }
 
+    .logo a::after {
+        content: none;
+    }
+
     header nav {
         height: 100%;
     }

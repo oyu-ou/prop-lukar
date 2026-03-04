@@ -25,6 +25,10 @@
     color: var(--wp--preset--color--black);
 }
 
+.wp-site-blocks .navigation-text-block a::after {
+    content: none;
+}
+
 .wp-site-blocks .navigation-text-block__nav .navigation-text-block__nav-entry,
 .wp-site-blocks .navigation-text-item__header {
     display: flex;
