@@ -14,6 +14,10 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 :root {
     font-family: 'Exo 2', sans-serif;
+
+    --line-height-regular: 1.2;
+    --line-height-fit: 1;
+    --line-height-small: 0.8;
 }
 
 html {
@@ -21,11 +25,11 @@ html {
     padding: 0 !important;
 }
 
-p,
-a,
+.wp-site-blocks p,
+.wp-site-blocks a,
 .ntb-nav-counter {
     font-size: var(--wp--preset--font-size--regular);
-    line-height: 1.2;
+    line-height: var(--line-height-regular) !important;
     font-weight: lighter; /* must be light */
     margin: 0 !important;
     margin-top: var(--wp--preset--spacing--10) !important;
@@ -135,7 +139,7 @@ footer hr.wp-block-separator {
     }
         .hero-title > h1 {
             color: var(--wp--preset--color--white);
-            line-height: .8;
+            line-height: var(--line-height-small);
         }
 
 /* section */
@@ -147,7 +151,7 @@ footer hr.wp-block-separator {
     font-size: var(--wp--preset--font-size--x-large);
     font-style: normal;
     font-weight: 700;
-    line-height: 1.2;
+    line-height: var(--line-height-regular);
     letter-spacing: -0.03px;
 }
 
