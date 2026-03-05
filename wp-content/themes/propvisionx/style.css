@@ -218,7 +218,7 @@ footer {
                 footer .blog-name,
                 footer .copyright-year {
                     font-size: calc(var(--wp--preset--font-size--small) + 1px) !important;
-                    color: var(--wp--preset--color--grey-1) !important;
+                    color: var(--wp--preset--color--grey-2) !important;
                     width: fit-content;
                     margin-top: var(--wp--preset--spacing--10) !important;
                 }
