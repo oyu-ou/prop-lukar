@@ -89,7 +89,6 @@ main {
     line-height: var(--line-height-regular) !important;
     font-weight: 300;
     margin: 0 !important;
-    margin-top: var(--wp--preset--spacing--10) !important;
     text-decoration: none;
 }
 
@@ -204,13 +203,14 @@ footer {
             }
 
                 
-                footer p,
-                footer a,
-                                footer .blog-name,
+                .wp-site-blocks footer p,
+                .wp-site-blocks footer a,
+                footer .blog-name,
                 footer .copyright-year {
                     font-size: calc(var(--wp--preset--font-size--small) + 1px) !important;
                     color: var(--wp--preset--color--grey-1) !important;
                     width: fit-content;
+                    margin-top: var(--wp--preset--spacing--10) !important;
                 }
 
                 footer a:hover,
@@ -218,8 +218,6 @@ footer {
                 footer .copyright-year {
                     color: var(--wp--preset--color--white) !important;
                     font-weight: 300;
-                    margin: 0 !important;
-                    margin-top: var(--wp--preset--spacing--10) !important;
                 }
 
 
@@ -262,6 +260,22 @@ footer hr.wp-block-separator {
         }
 
 /* section */
+
+.section {
+    padding: var(--wp--preset--spacing--100) var(--wp--preset--spacing--40);
+}
+
+.section-content {
+    grid-gap: var(--wp--preset--spacing--40);
+}
+
+.section-content > * {
+    grid-gap: var(--wp--preset--spacing--20);
+}
+
+.section-contact .right {
+    grid-column: span 2;
+}
 
 .section-title,
 .section-subtitle,
