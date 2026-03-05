@@ -12,5 +12,5 @@
 ?>
 
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_parent_theme_file_uri( 'assets/img/hero.png' ) ); ?>" alt="" /></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_parent_theme_file_uri( 'assets/img/hero.webp' ) ); ?>" alt="" /></figure>
 <!-- /wp:image -->
