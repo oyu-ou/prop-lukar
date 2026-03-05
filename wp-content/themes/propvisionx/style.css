@@ -273,6 +273,10 @@ footer hr.wp-block-separator {
     grid-gap: var(--wp--preset--spacing--20);
 }
 
+.section-content .left {
+    grid-gap: 0;
+}
+
 .section-contact .right {
     grid-column: span 2;
 }
