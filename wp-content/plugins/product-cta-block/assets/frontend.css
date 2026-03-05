@@ -6,7 +6,7 @@
 main .entry-content .pcta-wrapper {
     position: relative;
     padding: 0 !important;
-    padding-top: var(--wp--preset--spacing--100) !important;
+    margin-top: var(--wp--preset--spacing--100) !important;
 }
 
 .pcta-sticky-container {
