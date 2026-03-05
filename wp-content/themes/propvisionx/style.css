@@ -180,6 +180,14 @@ header {
                 font-size: var(--wp--preset--font-size--small);
             }
 
+    .wp-block-navigation__responsive-dialog {
+        margin: var(--wp--preset--spacing--20) var(--wp--preset--spacing--40) !important;
+    }
+
+    .wp-block-navigation__responsive-container-close {
+        margin-top: 3px;
+    }
+
 /* footer */
 
 footer {
