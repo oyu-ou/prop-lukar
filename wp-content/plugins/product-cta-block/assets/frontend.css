@@ -9,6 +9,7 @@
 }
 
 .pcta-sticky-container {
+    width: 100dvw;
     height: 100dvh;
     background-color: var(--wp--preset--color--black);
     display: flex;
