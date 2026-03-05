@@ -160,6 +160,15 @@ header {
     background-color: var(--wp--preset--color--white);
     z-index: 100;
 }
+    header .wp-block-columns .wp-block-column:has(.logo) {
+        flex-grow: inherit !important;
+        flex-basis: fit-content !important;
+    }
+
+    header .wp-block-columns:not(.is-not-stacked-on-mobile)>.wp-block-column {
+        flex-basis: fit-content !important;
+    }
+
     .logo {
         width: 13rem;
     }
@@ -450,6 +459,25 @@ footer hr.wp-block-separator {
 
     .wp-block-navigation__responsive-container-close {
         margin-top: 3px;
+    }
+
+    .wp-block-navigation__responsive-container-open {
+        display: flex !important;
+    }
+
+    .wp-block-navigation__responsive-container {
+        bottom: 0;
+        display: none !important;
+        left: 0;
+        position: fixed;
+        right: 0;
+        top: 0;
+    }
+
+    .wp-block-navigation__responsive-container.is-menu-open {
+        background-color: inherit;
+        display: flex !important;
+        flex-direction: column;
     }
 }
 
