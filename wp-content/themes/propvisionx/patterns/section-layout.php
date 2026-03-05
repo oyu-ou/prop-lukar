@@ -1,3 +1,14 @@
+<?php
+/**
+ * Title: section layout
+ * Slug: propvisionx/section-layout
+ * Categories: content
+ *
+ * @package iconate
+ * @subpackage Prop_Vision_X
+ */
+?>
+
 <!-- wp:group {"metadata":{"categories":["content"],"patternName":"propvisionx/section-layout","name":"Section Layout"},"className":"section","layout":{"type":"constrained"}} -->
 <div class="wp-block-group section"><!-- wp:heading {"metadata":{"name":"Titel"},"className":"section-title","style":{"layout":{"columnSpan":2}}} -->
 <h2 class="wp-block-heading section-title">Titel</h2>

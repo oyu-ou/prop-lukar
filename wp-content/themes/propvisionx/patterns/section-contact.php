@@ -22,7 +22,11 @@
 
 <!-- wp:heading {"level":3,"metadata":{"name":"Untertitel"},"className":"section-subtitle"} -->
 <h3 class="wp-block-heading section-subtitle">Sub-Titel</h3>
-<!-- /wp:heading --></div>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Text</p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"metadata":{"name":"Rechts"},"className":"right","style":{"layout":{"columnSpan":2}},"layout":{"type":"flex","orientation":"vertical"}} -->
