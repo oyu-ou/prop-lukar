@@ -63,6 +63,13 @@
                 if ( target ) target.scrollIntoView( { behavior: 'smooth', block: 'start' } );
             } );
 
+            // Check for first item
+            if (index === 0) {
+                // Add is active classes
+                item.classList.add('is-active');
+                entry.classList.add('is-active');
+            }
+
             navInner.appendChild( entry );
             navEntries.push( { entry: entry, item: item } );
         } );
@@ -110,6 +117,24 @@
                 const anchor = item.querySelector( '.navigation-text-item__anchor-target' );
                 if ( anchor ) observer.observe( anchor );
             } );
+
+            // Fallback: if no item is active, activate the first one.
+            // Runs on every scroll so it reliably catches the case where the user
+            // scrolls back to the top before the first item reaches the viewport center.
+            window.addEventListener( 'scroll', function (event) {
+                const hasActive = navEntries.some( function ( n ) {
+                    return n.entry.classList.contains( 'is-active' );
+                } );
+                if ( navEntries.length > 0 && ( ! hasActive || ( this.scrollY === 0 && ! navEntries[ 0 ].entry.classList.contains( 'is-active' ) ) ) ) {
+                    navEntries.forEach( ( navEntry ) => {
+                        navEntry.entry.classList.remove( 'is-active' );
+                        navEntry.item.classList.remove( 'is-active' );
+                    } );
+
+                    navEntries[ 0 ].entry.classList.add( 'is-active' );
+                    navEntries[ 0 ].item.classList.add( 'is-active' );
+                }
+            }, { passive: true } );
         }
     }
 } )();
