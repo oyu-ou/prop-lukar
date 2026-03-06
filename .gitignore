@@ -78,6 +78,7 @@ dw_php_codehinting.config
 /wp-content/*
 !/wp-content/themes
 /wp-content/themes/*
+!/wp-content/themes/propvision-rem
 !/wp-content/themes/propvisionx
 
 # add exception for own plugins
