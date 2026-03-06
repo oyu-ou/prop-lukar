@@ -153,6 +153,16 @@ a:hover::after {
     width: 100%;
 }
 
+.wp-block-navigation-item__content {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+.wp-block-navigation-item__content.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /* header */
 
 header {

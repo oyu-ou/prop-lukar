@@ -4,6 +4,15 @@
 add_action( 'wp_enqueue_scripts', function() {
     // Enqueue the main style file
     wp_enqueue_style( 'propvisionx-main-style', get_stylesheet_uri(), [], '1.0.0' );
+
+    // Enqueue the main script file
+    wp_enqueue_script(
+        'propvisionx-main-script',
+        get_theme_file_uri( '/assets/javascript/main.js' ),
+        [],
+        '1.0.0',
+        true
+    );
 } );
 
 // Do some handling after set up the theme
