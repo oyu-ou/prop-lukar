@@ -297,10 +297,6 @@ footer hr.wp-block-separator {
     grid-gap: 0;
 }
 
-.section-contact .right {
-    grid-column: span 2;
-}
-
 .section-title,
 .section-subtitle,
 .section-headlines > * {
@@ -341,24 +337,29 @@ footer hr.wp-block-separator {
     width: 100%;
 }
 
-    .contact_slider .wp-block-media-text {
+.contact_slider-container {
+    grid-gap: var(--wp--preset--spacing--40);
+    grid-column: span 2;
+}
+
+    .contact_slider-container .wp-block-media-text {
         grid-template-columns: 1fr 2fr;
         grid-gap: var(--wp--preset--spacing--40);
     }
 
-        .contact_slider .wp-block-media-text > * {
+        .contact_slider-container .wp-block-media-text > * {
             padding: 0;
             align-self: flex-start;
         }
 
-            .contact_slider .wp-block-media-text__media {
+            .contact_slider-container .wp-block-media-text__media {
                 position: relative;
                 width: 100%;
                 padding-top: 125%; /* aspect 4:5 */
                 overflow: hidden;
             }
 
-                .contact_slider .wp-block-media-text__media img {
+                .contact_slider-container .wp-block-media-text__media img {
                     position: absolute;
                     top: 0;
                     left: 0;
@@ -367,12 +368,9 @@ footer hr.wp-block-separator {
                     object-fit: cover;
                     }
             
-            .contact_slider .wp-block-media-text__content > * {
-                margin: 0;
-            }
-
-            .contact_slider p {
-                margin-top: var(--wp--preset--spacing--20) !important;
+            .contact_slider-container .wp-block-media-text__content > * {
+                margin: 0 !important;
+                margin-bottom: var(--wp--preset--spacing--20) !important;
             }
 
             .contact_slider .swiper-button-prev,
@@ -401,8 +399,6 @@ footer hr.wp-block-separator {
                 border-radius: .25rem;
                 opacity: .5!important;
             }
-
-
 
 @media (max-width: 768px) {
     body .is-layout-grid {
@@ -483,7 +479,7 @@ footer hr.wp-block-separator {
 }
 
 @media (max-width: 600px) {
-    .contact_slider .wp-block-media-text__media {
+    .contact_slider-container .wp-block-media-text__media {
         width: calc(100% / 3);
         padding-top: calc(125% / 3);
     }
