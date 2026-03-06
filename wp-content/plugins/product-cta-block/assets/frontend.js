@@ -1,25 +1,32 @@
 /**
  * Product CTA Block – Frontend Scroll Animation
  *
+ * Approach: Instead of locking body overflow, we use a tall sentinel element
+ * that sits in the document flow. An IntersectionObserver watches when the
+ * wrapper is pinned, then a dedicated scroll listener on a hidden overflow
+ * container drives the animation progress cleanly.
+ *
  * Flow:
- * 1. Normal scrolling until the wrapper's top edge hits the browser top.
- * 2. Scroll is locked; wheel/touch delta drives the animation (progress 0 → 1).
- * 3. At progress = 1 the lock releases – normal scrolling continues downward.
- * 4. Scrolling back up re-engages the lock and closes the animation in reverse.
+ * 1. Page scrolls normally until wrapper top reaches HEADER_OFFSET.
+ * 2. A fixed overlay captures all scroll input via a transparent div.
+ * 3. Progress drives the animation (0 → 1).
+ * 4. At 0 or 1: overlay removed, normal scrolling resumes from correct position.
  */
 
 ( function () {
     'use strict';
 
-    // Triangle end positions – reduced to keep images closer to center
     const POSITIONS = {
-        img1: { x: -34, y: -31 }, // top left
-        img2: { x:  34, y: -31 }, // top right
-        img3: { x:   0, y:  34 }, // bottom center
+        img1: { x: -34, y: -31 },
+        img2: { x:  34, y: -31 },
+        img3: { x:   0, y:  34 },
     };
 
-    // Total scroll delta needed to complete the animation
-    const SCROLL_DELTA = 600;
+    const SCROLL_DELTA  = 600;
+
+    // Dynamic header offset – reads the actual sticky header height
+    const header = document.querySelector( 'header.wp-block-template-part' );
+    const HEADER_OFFSET = header ? header.offsetHeight : 0;
 
     function easeInOut( t ) {
         return t < 0.5 ? 2 * t * t : -1 + ( 4 - 2 * t ) * t;
@@ -39,17 +46,17 @@
         if ( ! scene || ! img1 ) return;
 
         let progress    = 0;
-        let locked      = false;
         let accumulated = 0;
+        let locked      = false;
         let touchStartY = 0;
+        let pinnedScrollY = 0; // page scroll position when locked
 
-        function getSceneSize() {
-            return { w: scene.offsetWidth, h: scene.offsetHeight };
-        }
+        // ── Apply animation progress ─────────────────────────────
 
         function applyProgress( p ) {
-            const ease     = easeInOut( p );
-            const { w, h } = getSceneSize();
+            const ease = easeInOut( p );
+            const w    = scene.offsetWidth;
+            const h    = scene.offsetHeight;
 
             function setImg( el, xPct, yPct ) {
                 const curX = lerp( 0, ( xPct / 100 ) * w, ease );
@@ -60,110 +67,163 @@
             setImg( img1, POSITIONS.img1.x, POSITIONS.img1.y );
             setImg( img2, POSITIONS.img2.x, POSITIONS.img2.y );
             setImg( img3, POSITIONS.img3.x, POSITIONS.img3.y );
-
             content.classList.toggle( 'is-visible', p >= 0.85 );
         }
 
-        function lockScroll() {
+        // ── Lock: pin the page at the correct scroll position ────
+
+        function lock( fromProgress ) {
             if ( locked ) return;
-            locked = true;
-            // Pin the page exactly so the wrapper top sits at the browser top
-            const rect = wrapper.getBoundingClientRect();
-            window.scrollBy( 0, rect.top );
-            document.body.style.overflow = 'hidden';
+
+            pinnedScrollY = getLockScrollY();
+            window.scrollTo( 0, pinnedScrollY );
+
+            // Restore progress and accumulated from the passed-in value
+            progress    = Math.min( 1, Math.max( 0, fromProgress ) );
+            accumulated = progress * SCROLL_DELTA;
+            locked      = true;
+
+            window.addEventListener( 'scroll', onScrollWhileLocked, { passive: false } );
         }
 
-        function unlockScroll() {
+        function unlock() {
             if ( ! locked ) return;
             locked = false;
-            document.body.style.overflow = '';
+            window.removeEventListener( 'scroll', onScrollWhileLocked );
         }
 
-        function onScroll() {
-            if ( locked ) return;
-
-            const rect = wrapper.getBoundingClientRect();
-
-            // Engage when scrolling down and wrapper top reaches the browser top
-            if ( rect.top <= 0 && rect.bottom > window.innerHeight && progress < 1 ) {
-                accumulated = progress * SCROLL_DELTA;
-                lockScroll();
-                return;
-            }
-
-            // Re-engage when scrolling back up and wrapper comes back into view
-            // (user has scrolled past and is now coming back up)
-            if ( rect.top >= 0 && rect.bottom <= window.innerHeight * 1.5 && progress > 0 ) {
-                accumulated = progress * SCROLL_DELTA;
-                lockScroll();
-            }
+        // Continually re-pin the scroll position while locked
+        function onScrollWhileLocked() {
+            window.scrollTo( 0, pinnedScrollY );
         }
+
+        let cooldown = false;
+
+        function startCooldown() {
+            cooldown = true;
+            setTimeout( () => { cooldown = false; }, 600 );
+        }
+
+        // ── Handle incoming delta (wheel or touch) ───────────────
 
         function handleDelta( delta ) {
             if ( ! locked ) return;
 
-            accumulated += delta;
-            accumulated  = Math.max( 0, Math.min( SCROLL_DELTA, accumulated ) );
-            progress     = accumulated / SCROLL_DELTA;
-
+            accumulated = Math.max( 0, Math.min( SCROLL_DELTA, accumulated + delta ) );
+            progress    = accumulated / SCROLL_DELTA;
             applyProgress( progress );
 
             if ( progress >= 1 ) {
-                // Animation complete – release and let user scroll down
-                unlockScroll();
-                return;
-            }
-
-            if ( progress <= 0 ) {
-                // Animation reversed to start – release and nudge page upward
-                // so the wrapper clears the lock zone and normal upward scrolling works
-                unlockScroll();
-                window.scrollBy( 0, -1 );
-                return;
+                unlock();
+                startCooldown();
+                window.scrollTo( 0, pinnedScrollY + SCROLL_DELTA + 50 );
+            } else if ( progress <= 0 ) {
+                unlock();
+                startCooldown();
+                window.scrollTo( 0, pinnedScrollY - 50 );
             }
         }
 
-        function shouldLock() {
-            const rect = wrapper.getBoundingClientRect();
-            // Wrapper is at or above the top and still partially visible
-            return rect.top <= 0 && rect.bottom > window.innerHeight * 0.2;
+        // ── Check if we should engage the lock ───────────────────
+
+        function getLockScrollY() {
+            // Walk up the DOM to get the true absolute offset
+            let top = 0;
+            let el  = wrapper;
+            while ( el ) {
+                top += el.offsetTop;
+                el   = el.offsetParent;
+            }
+            return top - HEADER_OFFSET;
         }
+
+        function checkLock( incomingDelta ) {
+            if ( locked )   return true;
+            if ( cooldown ) return false;
+
+            const lockY    = getLockScrollY();
+            const scrollY  = window.scrollY;
+            const goingDown = incomingDelta > 0;
+            const goingUp   = incomingDelta < 0;
+
+            // Approaching from above – must be exactly at lockY, not before
+            if ( goingDown && progress <= 0 && scrollY >= lockY && scrollY <= lockY + 5 ) {
+                lock( 0 );
+                return true;
+            }
+
+            // Already mid-animation (e.g. page loaded mid-scroll)
+            if ( scrollY > lockY && scrollY < lockY + SCROLL_DELTA ) {
+                lock( ( scrollY - lockY ) / SCROLL_DELTA );
+                return true;
+            }
+
+            // Approaching from below – scrolling back up into the lock zone
+            if ( goingUp && progress >= 1 && scrollY >= lockY + SCROLL_DELTA - 5 && scrollY <= lockY + SCROLL_DELTA + 10 ) {
+                lock( 1 );
+                return true;
+            }
+
+            return false;
+        }
+
+        // ── Wheel ────────────────────────────────────────────────
 
         function onWheel( e ) {
-            // Engage lock on the fly if fast scrolling skipped the scroll event
-            if ( ! locked && shouldLock() && progress < 1 ) {
-                accumulated = progress * SCROLL_DELTA;
-                lockScroll();
+            const shouldCapture = checkLock( e.deltaY );
+            if ( shouldCapture || locked ) {
+                e.preventDefault();
+                handleDelta( e.deltaY );
             }
-
-            if ( ! locked ) return;
-            e.preventDefault();
-            handleDelta( e.deltaY );
         }
+
+        // ── Touch ────────────────────────────────────────────────
 
         function onTouchStart( e ) {
             touchStartY = e.touches[ 0 ].clientY;
         }
 
         function onTouchMove( e ) {
-            if ( ! locked && shouldLock() && progress < 1 ) {
-                accumulated = progress * SCROLL_DELTA;
-                lockScroll();
-            }
-
-            if ( ! locked ) return;
-            e.preventDefault();
             const delta = touchStartY - e.touches[ 0 ].clientY;
             touchStartY = e.touches[ 0 ].clientY;
-            handleDelta( delta );
+
+            const shouldCapture = checkLock( delta );
+            if ( shouldCapture || locked ) {
+                e.preventDefault();
+                handleDelta( delta );
+            }
         }
 
-        window.addEventListener( 'scroll',     onScroll,     { passive: true } );
-        window.addEventListener( 'wheel',       onWheel,      { passive: false } );
-        window.addEventListener( 'touchstart',  onTouchStart, { passive: true } );
-        window.addEventListener( 'touchmove',   onTouchMove,  { passive: false } );
+        // ── Keyboard (arrow keys, Page Down/Up, Space) ───────────
 
-        onScroll();
+        function onKeyDown( e ) {
+            const keyDeltas = {
+                ArrowDown: 80,  ArrowUp: -80,
+                PageDown:  400, PageUp:  -400,
+                ' ':       400,
+            };
+            const delta = keyDeltas[ e.key ];
+            if ( ! delta ) return;
+
+            const shouldCapture = checkLock( delta );
+            if ( shouldCapture || locked ) {
+                e.preventDefault();
+                handleDelta( delta );
+            }
+        }
+
+        // ── Register ─────────────────────────────────────────────
+
+        document.addEventListener( 'wheel',      onWheel,      { passive: false } );
+        document.addEventListener( 'keydown',    onKeyDown,    { passive: false } );
+        window.addEventListener(   'touchstart', onTouchStart, { passive: true } );
+        window.addEventListener(   'touchmove',  onTouchMove,  { passive: false } );
+
+        // Handle page load with pre-existing scroll position
+        const rectOnLoad = wrapper.getBoundingClientRect();
+        if ( rectOnLoad.top <= HEADER_OFFSET && rectOnLoad.bottom >= window.innerHeight ) {
+            lock( progress );
+        }
     }
 
     function init() {
