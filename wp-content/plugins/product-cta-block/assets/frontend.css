@@ -25,6 +25,7 @@ main .entry-content .pcta-wrapper {
     left: 50%;
     transform: translate(-50%, 0);
     padding-bottom: var(--wp--preset--spacing--100);
+    z-index: 100;
 }
 
 .pcta-button::before {
@@ -44,7 +45,7 @@ main .entry-content .pcta-wrapper {
     align-items: center;
     background-color: var(--wp--preset--color--white);
     color: var(--wp--preset--color--black);
-    padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--40);
+    padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--20);
     font-size: calc(var(--wp--preset--font-size--small) + 1px) Im !important;
     border: 1px var(--wp--preset--color--black) solid;
     transition: var(--transition);
