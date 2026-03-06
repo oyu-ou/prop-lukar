@@ -161,7 +161,7 @@ header {
     width: calc(100% - var(--wp--preset--spacing--40) - var(--wp--preset--spacing--40));
     padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--40);
     background-color: var(--wp--preset--color--white);
-    z-index: 100;
+    z-index: 101;
 }
     header .wp-block-columns .wp-block-column:has(.logo) {
         flex-grow: inherit !important;
