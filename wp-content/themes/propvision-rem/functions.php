@@ -20,4 +20,19 @@ add_action( 'wp_enqueue_scripts', function() {
         [ $parent_handle ],
         '1.0.0'
     );
+
+    // Enqueue the main script file
+    wp_enqueue_script(
+        'propvision-rem-main-script',
+        get_theme_file_uri( '/assets/javascript/main.js' ),
+        [],
+        '1.0.0',
+        true
+    );
+} );
+
+// Do some handling after set up the theme
+add_action( 'after_setup_theme', function() {
+    // Add the main style as editor style
+    add_editor_style( get_stylesheet_uri() );
 } );

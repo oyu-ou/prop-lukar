@@ -1,16 +1,16 @@
 <?php
 /**
  * Title: Hero image
- * Slug: propvisionx/hero-image
+ * Slug: propvision-rem/hero-image
  * Categories: content
  * Description: Print the hero image
  * Inserter: false
  *
  * @package iconate
- * @subpackage Prop_Vision_X
+ * @subpackage Prop_Vision_rem
  */
 ?>
 
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_parent_theme_file_uri( 'assets/img/hero.webp' ) ); ?>" alt="" /></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/hero.webp' ); ?>" alt="" /></figure>
 <!-- /wp:image -->

@@ -3,12 +3,12 @@
 // Enqueue some scripts
 add_action( 'wp_enqueue_scripts', function() {
     // Enqueue the main style file
-    wp_enqueue_style( 'propvisionx-main-style', get_stylesheet_uri(), [], '1.0.0' );
+    wp_enqueue_style( 'propvisionx-main-style', get_template_directory_uri(), [], '1.0.0' );
 
     // Enqueue the main script file
     wp_enqueue_script(
         'propvisionx-main-script',
-        get_theme_file_uri( '/assets/javascript/main.js' ),
+        get_template_directory_uri() . '/assets/javascript/main.js',
         [],
         '1.0.0',
         true
@@ -18,7 +18,7 @@ add_action( 'wp_enqueue_scripts', function() {
 // Do some handling after set up the theme
 add_action( 'after_setup_theme', function() {
     // Add the main style as editor style
-    add_editor_style( get_stylesheet_uri() );
+    add_editor_style( get_template_directory_uri() . '/style.css' );
 } );
 
 // Add an action for init handling
