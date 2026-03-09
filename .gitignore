@@ -72,6 +72,7 @@ dw_php_codehinting.config
 !/.gitignore
 !/README.md
 !/favicon.ico
+!wp-config-propvisionx.php
 
 # add exception for own themes
 !/wp-content
