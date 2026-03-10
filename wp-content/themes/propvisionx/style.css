@@ -181,7 +181,7 @@ header {
     header .wp-block-columns .wp-block-column.right {
         display: flex;
         justify-content: end;
-        grid-gap: 2rem;
+        grid-gap: var(--wp--preset--spacing--40);
     }
 
     .logo {
@@ -216,11 +216,11 @@ header {
         }
 
         header .wpml-language-switcher-block ul.hasSpacing.isHorizontal li:not(:last-child) {
-            margin-right: var(--wp--preset--spacing--10) !important;;
+            margin-right: calc(var(--wp--preset--spacing--10) / 1.5) !important;;
         }
 
         header .wpml-language-switcher-block ul.hasSpacing.isHorizontal li:not(:last-child) span {
-            margin-right: var(--wp--preset--spacing--10) !important;;
+            margin-right: calc(var(--wp--preset--spacing--10) / 1.5) !important;;
         }
 
         header .wpml-language-switcher-block ul.hasSpacing.isHorizontal li:not(:last-child):after {
