@@ -173,13 +173,15 @@ header {
     background-color: var(--wp--preset--color--white);
     z-index: 101;
 }
-    header .wp-block-columns .wp-block-column:has(.logo) {
+    header .wp-block-columns .wp-block-column.left {
         flex-grow: inherit !important;
         flex-basis: fit-content !important;
     }
 
-    header .wp-block-columns:not(.is-not-stacked-on-mobile)>.wp-block-column {
-        flex-basis: fit-content !important;
+    header .wp-block-columns .wp-block-column.right {
+        display: flex;
+        justify-content: end;
+        grid-gap: 2rem;
     }
 
     .logo {
@@ -198,9 +200,33 @@ header {
             grid-gap: 2rem !important;
         }
         
-            header ul span {
+            header ul span,
+            .lang-switch a,
+            .wpml-language-switcher-block {
                 font-size: var(--wp--preset--font-size--small);
             }
+
+    header .wpml-language-switcher-block {
+        width: fit-content !important;
+    }
+
+        header .wpml-language-switcher-block ul.horizontal-list {
+            gap: unset !important;
+            text-transform: uppercase;
+        }
+
+        header .wpml-language-switcher-block ul.hasSpacing.isHorizontal li:not(:last-child) {
+            margin-right: var(--wp--preset--spacing--10) !important;;
+        }
+
+        header .wpml-language-switcher-block ul.hasSpacing.isHorizontal li:not(:last-child) span {
+            margin-right: var(--wp--preset--spacing--10) !important;;
+        }
+
+        header .wpml-language-switcher-block ul.hasSpacing.isHorizontal li:not(:last-child):after {
+            content: "|";
+            position: relative;
+        }
 
 /* footer */
 
@@ -240,7 +266,7 @@ footer {
                 .wp-site-blocks footer a,
                 footer .blog-name,
                 footer .copyright-year {
-                    font-size: calc(var(--wp--preset--font-size--small) + 1px) !important;
+                    font-size: var(--wp--preset--font-size--small) !important;
                     color: var(--wp--preset--color--grey-2) !important;
                     width: fit-content;
                     margin-top: var(--wp--preset--spacing--10) !important;
@@ -498,4 +524,16 @@ footer hr.wp-block-separator {
         width: calc(100% / 3);
         padding-top: calc(125% / 3);
     }
+}
+
+
+
+
+
+
+
+/* lukar style / todo: move lukar theme */
+
+.lang-switch a:hover {
+  opacity: 1;
 }
