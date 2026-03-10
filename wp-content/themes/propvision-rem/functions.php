@@ -29,10 +29,54 @@ add_action( 'wp_enqueue_scripts', function() {
         '1.0.0',
         true
     );
+
+    // Enqueue style and scripts for cookie consent
+    wp_enqueue_script(
+        'frontend-cc-config',
+        get_theme_file_uri() . '/assets/ext/cookie-consent/javascript/config.js',
+        [ 'frontend-cc-iframemanager', 'frontend-cc-cookie-consent' ],
+        '1.0.0',
+        [ 'in_footer' => true ]
+    );
+    wp_enqueue_script(
+        'frontend-cc-service-matomo',
+        get_theme_file_uri() . '/assets/ext/cookie-consent/javascript/services/matomo.js',
+        [ 'frontend-cc-iframemanager', 'frontend-cc-cookie-consent' ],
+        '1.0.0',
+        [ 'in_footer' => true ]
+    );
+    wp_enqueue_script(
+        'frontend-cc-init-cookie-consent',
+        get_theme_file_uri() . '/assets/ext/cookie-consent/javascript/init-cookie-consent.js',
+        [ 'frontend-cc-iframemanager', 'frontend-cc-cookie-consent' ],
+        '1.0.0',
+        [ 'in_footer' => true ]
+    );
 } );
 
 // Do some handling after set up the theme
 add_action( 'after_setup_theme', function() {
     // Add the main style as editor style
     add_editor_style( get_stylesheet_uri() );
+} );
+
+// Add action to wp_head
+add_action( 'wp_head', function() {
+    ?>
+    <!-- Matomo -->
+    <script type="text/plain" data-category="matomo">
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+        (function() {
+            var u="//matomo.propvision-rem.com/";
+            _paq.push(['setTrackerUrl', u+'matomo.php']);
+            _paq.push(['setSiteId', '1']);
+            var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+            g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+        })();
+    </script>
+    <!-- End Matomo Code -->
+    <?php
 } );
