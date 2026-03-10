@@ -2,8 +2,33 @@
 
 // Enqueue some scripts
 add_action( 'wp_enqueue_scripts', function() {
+    // Enqueue style and scripts for cookie consent
+    wp_enqueue_style('cc-iframemanager',
+        get_template_directory_uri() . '/assets/ext/cookie-consent/css/iframemanager.css'
+    );
+    wp_enqueue_style('cc-cookie-consent',
+        get_template_directory_uri() . '/assets/ext/cookie-consent/css/cookieconsent.css'
+    );
+    wp_enqueue_style('cc-custom-cookie-consent',
+        get_template_directory_uri() . '/assets/ext/cookie-consent/css/cookie-consent-custom.css'
+    );
+    wp_enqueue_script(
+        'frontend-cc-iframemanager',
+        get_template_directory_uri() . '/assets/ext/cookie-consent/javascript/iframemanager.js',
+        [],
+        '1.0.0',
+        [ 'in_footer' => true ]
+    );
+    wp_enqueue_script(
+        'frontend-cc-cookie-consent',
+        get_template_directory_uri() . '/assets/ext/cookie-consent/javascript/cookieconsent.js',
+        [],
+        '1.0.0',
+        [ 'in_footer' => true ]
+    );
+
     // Enqueue the main style file
-    wp_enqueue_style( 'propvisionx-main-style', get_template_directory_uri(), [], '1.0.0' );
+    wp_enqueue_style( 'propvisionx-main-style', get_template_directory_uri() . '/style.css', [], '1.0.0' );
 
     // Enqueue the main script file
     wp_enqueue_script(

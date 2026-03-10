@@ -1,0 +1,15 @@
+.cc-subsection-wrapper {
+    padding: 1em !important;
+    display: grid !important;
+}
+.cc-subsection-item {
+    padding-top: 1em !important;
+}
+.cc-subsection-item strong {
+    width: 100%;
+    display: block;
+}
+.cc-subsection-item ul {
+    list-style: unset;
+    padding-left: 1rem;
+}
