@@ -12,4 +12,17 @@
     License:            GNU General Public License v2 or later
     License URI:        http://www.gnu.org/licenses/gpl-2.0.html
 */
+:root {
+    --wp--preset--color--black: white;
+    --wp--preset--color--white: black;
+}
 
+a,
+p,
+span {
+    color: var(--wp--preset--color--black) !important;
+}
+
+.wp-block-column:has( > svg) {
+      filter: invert(1);
+}
