@@ -79,11 +79,11 @@
 			"fontSizes": [
                 {
 					"fluid": {
-						"max": "0.875rem",
+						"max": "0.9375rem",
 						"min": "0.75rem"
 					},
 					"name": "Small",
-					"size": "0.875rem",
+					"size": "0.9375rem",
 					"slug": "small"
 				},
 				{
