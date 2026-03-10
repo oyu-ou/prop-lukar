@@ -9,7 +9,7 @@
 const im = iframemanager();
 
 // Prepare consent configuration for each named service
-getConsentConfiguration(['CC_Matomo']);
+getConsentConfiguration(['Necessary', 'CC_Matomo']);
 
 // Prepare iFrame manager configuration for each named service (only who needs iframe management)
 //getIframeManagerConfiguration([]);

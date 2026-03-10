@@ -30,6 +30,13 @@ add_action( 'wp_enqueue_scripts', function() {
         [ 'in_footer' => true ]
     );
     wp_enqueue_script(
+            'frontend-cc-service-necessary',
+            get_theme_file_uri() . '/assets/ext/cookie-consent/javascript/services/necessary.js',
+            [ 'frontend-cc-iframemanager', 'frontend-cc-cookie-consent' ],
+            '1.0.0',
+            [ 'in_footer' => true ]
+    );
+    wp_enqueue_script(
         'frontend-cc-service-matomo',
         get_theme_file_uri() . '/assets/ext/cookie-consent/javascript/services/matomo.js',
         [ 'frontend-cc-iframemanager', 'frontend-cc-cookie-consent' ],
@@ -47,21 +54,24 @@ add_action( 'wp_enqueue_scripts', function() {
 
 // Add action to wp_head
 add_action( 'wp_head', function() {
-    ?>
-    <!-- Matomo -->
-    <script type="text/plain" data-category="matomo">
-        var _paq = window._paq = window._paq || [];
-        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-        _paq.push(['trackPageView']);
-        _paq.push(['enableLinkTracking']);
-        (function() {
-            var u="//matomo.lukar.io/";
-            _paq.push(['setTrackerUrl', u+'matomo.php']);
-            _paq.push(['setSiteId', '2']);
-            var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-            g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
-        })();
-    </script>
-    <!-- End Matomo Code -->
-    <?php
+    // If the user is not logged in
+    if ( !is_user_logged_in() ) {
+        ?>
+        <!-- Matomo -->
+        <script type="text/plain" data-category="matomo">
+            var _paq = window._paq = window._paq || [];
+            /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+            _paq.push(['trackPageView']);
+            _paq.push(['enableLinkTracking']);
+            (function() {
+                var u="//matomo.lukar.io/";
+                _paq.push(['setTrackerUrl', u+'matomo.php']);
+                _paq.push(['setSiteId', '2']);
+                var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+                g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+            })();
+        </script>
+        <!-- End Matomo Code -->
+        <?php
+    }
 } );
