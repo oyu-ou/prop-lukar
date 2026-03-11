@@ -160,6 +160,7 @@ a:hover::after {
 #btn--cookie-wrapper {
     display: flex;
     justify-content: flex-end;
+    padding-top: var(--wp--preset--spacing--40) !important;
 }
 
 main > .entry-content button[data-cc="show-preferencesModal"] {
