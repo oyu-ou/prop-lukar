@@ -19,19 +19,19 @@ msgstr ""
 msgid "Our vision"
 msgstr ""
 
-#: pattern/main-navigation.php:16
+#: pattern/main-navigation.php:28
 msgid "Our promise"
 msgstr ""
 
-#: pattern/main-navigation.php:16
+#: pattern/main-navigation.php:28
 msgid "our-promise"
 msgstr ""
 
-#: pattern/main-navigation.php:18
+#: pattern/main-navigation.php:30
 msgid "The team"
 msgstr ""
 
-#: pattern/main-navigation.php:18
+#: pattern/main-navigation.php:30
 msgid "the-team"
 msgstr ""
 
