@@ -597,11 +597,6 @@ footer hr.wp-block-separator {
         display: flex !important;
         flex-direction: column;
     }
-
-    main > .entry-content button[data-cc="show-preferencesModal"] {
-        margin-right: 0 var(--wp--preset--spacing--40) !important;
-        margin-left: auto;
-    }
 }
 
 @media (max-width: 600px) {
