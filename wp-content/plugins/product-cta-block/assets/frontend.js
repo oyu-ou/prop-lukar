@@ -101,6 +101,16 @@
             // Reveal the text content only once the images have spread far
             // enough apart (85%) to leave the center area clear.
             content.classList.toggle('is-visible', p >= 0.85);
+            const buttonWrap = wrapper.querySelector('.pcta-button-wrap');
+            if (buttonWrap) {
+                buttonWrap.classList.toggle('is-visible', p >= 0.85);
+            }
+
+            // Scene: Scale 0.85 → 1 und Opacity 0 → 1, direkt scroll-gesteuert
+            const sceneScale   = lerp(0.85, 1,    ease);
+            const sceneOpacity = lerp(0,    1,    ease);
+            scene.querySelector('.pcta-content').style.transform = `translate(-50%, -50%) scale(${sceneScale})`;
+            scene.querySelector('.pcta-content').style.opacity   = sceneOpacity;
         }
 
         // Tracks the raw (un-sped-up) scroll progress from the previous frame.

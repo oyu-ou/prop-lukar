@@ -86,17 +86,17 @@ function product_cta_block_render( $attributes, $content ) {
                     <?php endif; ?>
                 </div>
 
+                <div class="pcta-button-wrap">
+                    <a class="pcta-button"
+                       href="<?php echo esc_url( $buttonUrl ); ?>"
+                       target="<?php echo $buttonTarget; ?>"
+                        <?php echo $rel; ?>>
+                        <?php echo esc_html( $buttonText ); ?>
+                    </a>
+                </div>
             </div>
         </div>
 
-        <div class="pcta-button-wrap">
-            <a class="pcta-button"
-               href="<?php echo esc_url( $buttonUrl ); ?>"
-               target="<?php echo $buttonTarget; ?>"
-                <?php echo $rel; ?>>
-                <?php echo esc_html( $buttonText ); ?>
-            </a>
-        </div>
     </div>
     <?php
     return ob_get_clean();
