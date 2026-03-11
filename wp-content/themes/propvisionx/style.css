@@ -211,8 +211,17 @@ header {
     }
 
         header .wpml-language-switcher-block ul.horizontal-list {
+            display: block;
             gap: unset !important;
             text-transform: uppercase;
+        }
+
+        header .wpml-language-switcher-block ul.hasSpacing.isHorizontal li {
+            font-weight: 300;
+        }
+
+        header .wpml-language-switcher-block ul.hasSpacing.isHorizontal li:has(a) {
+            color: var(--wp--preset--color--grey-2);
         }
 
         header .wpml-language-switcher-block ul.hasSpacing.isHorizontal li:not(:last-child) {
