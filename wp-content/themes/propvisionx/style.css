@@ -116,7 +116,7 @@ main > .entry-content > *:last-of-type {
 
 header > *,
 footer > *,
-main > .entry-content > *:not(.section):not(.section-contact):not(.navigation-text-block):not(.pcta-wrapper):not(button),
+main > .entry-content > *:not(.section):not(.section-contact):not(.navigation-text-block):not(.pcta-wrapper),
 .wp-block-post-title {
     max-width: var(--wp--style--global--content-size);
     margin: 0 auto !important;
@@ -157,13 +157,16 @@ a:hover::after {
     width: 100%;
 }
 
+.btn--cookie-wrapper {
+    display: flex;
+    justify-content: flex-end;
+}
+
 main > .entry-content button[data-cc="show-preferencesModal"] {
     padding: 0 !important;
     margin: 0 !important;
     background-color: unset !important;
     border: unset !important;
-    margin-left: calc((var(--wp--style--global--content-size) + (var(--wp--preset--spacing--40) * 3)) / 2) !important;
-    margin-bottom: var(--wp--preset--spacing--100) !important;
 }
 
 main > .entry-content button[data-cc="show-preferencesModal"]::after {
