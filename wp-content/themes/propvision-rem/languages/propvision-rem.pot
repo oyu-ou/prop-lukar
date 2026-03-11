@@ -15,6 +15,42 @@ msgstr ""
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: propvision-rem\n"
 
-#: parts/hero.html:9
+#: pattern/hero-title.php:17
 msgid "Our vision"
+msgstr ""
+
+#: pattern/main-navigation.php:16
+msgid "Our promise"
+msgstr ""
+
+#: pattern/main-navigation.php:16
+msgid "our-promise"
+msgstr ""
+
+#: pattern/main-navigation.php:18
+msgid "The team"
+msgstr ""
+
+#: pattern/main-navigation.php:18
+msgid "the-team"
+msgstr ""
+
+#: pattern/language-switcher.php:15
+msgid "Language switcher"
+msgstr ""
+
+#: pattern/language-switcher.php:18
+msgid "Available languages"
+msgstr ""
+
+#: pattern/language-switcher.php:26
+msgid "Change to"
+msgstr ""
+
+#: pattern/footer-navigation.php:33
+msgid "Privacy"
+msgstr ""
+
+#: pattern/footer-navigation.php:34
+msgid "Imprint"
 msgstr ""
