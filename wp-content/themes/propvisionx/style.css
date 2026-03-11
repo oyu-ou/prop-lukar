@@ -358,7 +358,7 @@ footer hr.wp-block-separator {
 /* hero */
 
 .hero {
-    height: 100dvh;
+    height: 100vh;
     margin: 0;
     background-color: var(--wp--preset--color--grey-1);
 }
@@ -366,7 +366,7 @@ footer hr.wp-block-separator {
     .hero figure,
     .hero img {
         position: fixed;
-        height: 100dvh;
+        height: 100vh;
         width: 100%;
         object-fit: cover;
     }
