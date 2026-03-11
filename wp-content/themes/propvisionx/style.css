@@ -168,6 +168,7 @@ main > .entry-content button[data-cc="show-preferencesModal"] {
     margin: 0 !important;
     background-color: unset !important;
     border: unset !important;
+    cursor: pointer;
 }
 
 main > .entry-content button[data-cc="show-preferencesModal"]::after {
