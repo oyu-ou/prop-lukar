@@ -221,6 +221,12 @@ let defaultMergedConfiguration = {
 function getConsentConfiguration(services) {
     // Get language key
     let lang = document.documentElement.lang;
+
+    // Check for english
+    if (lang === 'en-US') {
+        lang = 'en';
+    }
+
     if (!availableLang.includes(lang)) {
         lang = language.default;
     }
