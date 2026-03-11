@@ -91,7 +91,26 @@
             function setImg(el, xPct, yPct) {
                 const curX = lerp(0, (xPct / 100) * w, ease);
                 const curY = lerp(0, (yPct / 100) * h, ease);
-                el.style.transform = `translate(calc(-50% + ${curX}px), calc(-50% + ${curY}px))`;
+
+                // Define some further information
+                let baseTranslateX = '50';
+                let baseTranslateY = '50';
+                let baseRotate     = '0';
+                let baseScale             = '1';
+                if (el.classList.contains('pcta-img--2')) {
+                    baseTranslateX = '45';
+                    baseTranslateY = '51';
+                    baseRotate     = '13';
+                    baseScale      = '0.98';
+                } else if (el.classList.contains('pcta-img--3')) {
+                    baseTranslateX = '53';
+                    baseTranslateY = '45';
+                    baseRotate     = '-12';
+                    baseScale      = '0.96';
+                }
+
+                // Set transform style
+                el.style.transform = `translate(calc(-${baseTranslateX}% + ${curX}px), calc(-${baseTranslateY}% + ${curY}px)) rotate(${baseRotate}deg) scale(${baseScale})`;
             }
 
             setImg(img1, POSITIONS.img1.x, POSITIONS.img1.y);
