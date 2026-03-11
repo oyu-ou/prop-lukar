@@ -58,7 +58,7 @@
 :root {
     font-family: 'Exo 2', sans-serif;
 
-    --line-height-regular: 1.2;
+    --line-height-regular: 1.3;
     --line-height-fit: 1;
     --line-height-small: 0.8;
 
@@ -533,8 +533,6 @@ footer hr.wp-block-separator {
 @media (max-width: 768px) {
 
     :root {
-
-        --line-height-regular: 1.3;
         --line-height-small: 1;
     }
 
