@@ -157,7 +157,7 @@ a:hover::after {
     width: 100%;
 }
 
-.btn--cookie-wrapper {
+#btn--cookie-wrapper {
     display: flex;
     justify-content: flex-end;
 }
