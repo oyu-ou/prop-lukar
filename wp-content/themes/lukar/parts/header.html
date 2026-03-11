@@ -22,8 +22,8 @@
     </div>
     <!-- /wp:column -->
 
-    <!-- wp:column -->
-     <div class="wp-block-column">
+    <!-- wp:column {"className":"center"} -->
+     <div class="wp-block-column center">
         <!-- wp:navigation {"overlayMenu":"auto","layout":{"type":"flex","orientation":"horizontal","justifyContent":"right"}} -->
             <!-- wp:navigation-link {"label":"All-In-One","url":"/#all-in-one","kind":"custom"} /-->
             <!-- wp:navigation-link {"label":"Lösungen","url":"/#unser-versprechen","kind":"custom"} /-->
@@ -44,11 +44,13 @@
         </div>
         <!-- /wp:buttons -->
 
-        <!-- wp:html -->
-        <div class="lang-switch">
-            <a href="/en">EN</a> | <a href="/de">DE</a>
-        </div>
-        <!-- /wp:html -->
+        <li class="wp-block-navigation-item " data-wpml="language-item">
+            <div>
+                <a class="wp-block-navigation-item__content" data-wpml="link" href="#" aria-label="Wechseln zu secondary-code">
+                    <span data-wpml="label" data-wpml-label-type="code" class="wp-block-navigation-item__label ">secondary-code</span>
+                </a>
+            </div>
+        </li>
     </div>
     <!-- /wp:column -->
 </div>

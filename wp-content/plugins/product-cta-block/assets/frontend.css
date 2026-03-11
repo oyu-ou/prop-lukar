@@ -98,7 +98,7 @@ main .entry-content .pcta-wrapper {
 
 .pcta-img {
     position: absolute;
-    width: clamp(400px, 40dvw, 25%);
+    width: clamp(25%, 30dvw, 28%);
     overflow: hidden;
     transition: transform 0.05s linear, opacity 0.3s ease;
     will-change: transform;
