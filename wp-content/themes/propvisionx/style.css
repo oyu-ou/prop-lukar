@@ -273,12 +273,16 @@ header {
             color: var(--wp--preset--color--grey-2);
         }
 
+        header .wpml-language-switcher-block ul.hasSpacing.isHorizontal li:has(a):hover {
+            color: var(--wp--preset--color--black);
+        }
+
         header .wpml-language-switcher-block ul.hasSpacing.isHorizontal li:not(:last-child) {
-            margin-right: calc(var(--wp--preset--spacing--10) / 1.5) !important;;
+            margin-right: calc(var(--wp--preset--spacing--10) / 2) !important;;
         }
 
         header .wpml-language-switcher-block ul.hasSpacing.isHorizontal li:not(:last-child) span {
-            margin-right: calc(var(--wp--preset--spacing--10) / 1.5) !important;;
+            margin-right: calc(var(--wp--preset--spacing--10) / 2) !important;;
         }
 
         header .wpml-language-switcher-block ul.hasSpacing.isHorizontal li:not(:last-child):after {
