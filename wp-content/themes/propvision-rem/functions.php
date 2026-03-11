@@ -61,6 +61,11 @@ add_action( 'wp_enqueue_scripts', function() {
     );
 } );
 
+add_action( 'init', function() {
+    // Load the language entries
+    load_theme_textdomain('propvision-rem', get_stylesheet_directory() . '/languages');
+} );
+
 // Do some handling after set up the theme
 add_action( 'after_setup_theme', function() {
     // Add the main style as editor style
