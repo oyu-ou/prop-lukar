@@ -329,6 +329,10 @@ footer {
                 gap: unset !important;
             }
 
+            footer ul li:not(:first-child) {
+                margin-top: var(--wp--preset--spacing--10);
+            }
+
                 
                 .wp-site-blocks footer p,
                 .wp-site-blocks footer a,
@@ -582,7 +586,7 @@ footer hr.wp-block-separator {
         order: 2;
     }
 
-    footer .wp-block-navigation-item > :first-child,
+    footer .wp-block-navigation-item,
     footer .wp-block-columns p > :first-child {
         margin-top: var(--wp--preset--spacing--10) !important;
     }
