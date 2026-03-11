@@ -79,17 +79,17 @@
 			"fontSizes": [
                 {
 					"fluid": {
-						"max": "0.9375rem",
-						"min": "0.75rem"
+						"max": "1rem",
+						"min": "0.925rem"
 					},
 					"name": "Small",
-					"size": "0.9375rem",
+					"size": "1rem",
 					"slug": "small"
 				},
 				{
 					"fluid": {
 						"max": "1.125rem",
-						"min": "0.875rem"
+						"min": "0.975rem"
 					},
 					"name": "Regular",
 					"size": "1rem",
@@ -98,7 +98,7 @@
 				{
 					"fluid": {
 						"max": "1.25rem",
-						"min": "0.875rem"
+						"min": "0.975rem"
 					},
 					"name": "Medium",
 					"size": "1.25rem",
