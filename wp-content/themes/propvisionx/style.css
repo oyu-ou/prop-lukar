@@ -604,6 +604,10 @@ footer hr.wp-block-separator {
         display: flex !important;
         flex-direction: column;
     }
+
+    header .wp-block-columns .wp-block-column.right {
+        flex-direction: row-reverse;
+    }
 }
 
 @media (max-width: 600px) {
