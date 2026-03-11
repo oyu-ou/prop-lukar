@@ -319,6 +319,12 @@ footer {
                 align-items: flex-start;
             }
 
+            footer .left > p {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+
             footer .right {
                 align-items: flex-end;
             }
