@@ -7,9 +7,14 @@ main .entry-content .pcta-wrapper {
     position: relative;
     padding: 0 !important;
     margin-top: var(--wp--preset--spacing--100) !important;
+
+    height: 300vh; /* ← NEU: gibt Scroll-Raum */
 }
 
 .pcta-sticky-container {
+    position: sticky;       /* ← NEU */
+    top: 0;                 /* ← NEU */
+
     width: 100dvw;
     height: 100dvh;
     background-color: var(--wp--preset--color--black);
