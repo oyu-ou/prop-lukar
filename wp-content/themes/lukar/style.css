@@ -23,6 +23,17 @@ span {
     color: var(--wp--preset--color--black) !important;
 }
 
-.wp-block-column:has( > svg) {
+header .wp-block-column.logo {
       filter: invert(1);
+}
+
+header .wp-block-column.logo,
+header .wp-block-column.right {
+    max-width: 30%;
+}
+
+header .wp-block-columns .wp-block-column.center {
+    display: flex;
+    justify-content: center;
+    
 }
