@@ -358,7 +358,7 @@ footer hr.wp-block-separator {
 /* hero */
 
 .hero {
-    height: 100dvh;
+    height: 100%;
     margin: 0;
     background-color: var(--wp--preset--color--grey-1);
 }
