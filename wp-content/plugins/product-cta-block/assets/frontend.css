@@ -83,7 +83,6 @@ main .entry-content .pcta-wrapper {
 
 /* ── Scene: centered stage area ── */
 .pcta-scene {
-    position: relative;
     width: min(90vw, 900px);
     height: min(90vh, 700px);
     display: flex;
