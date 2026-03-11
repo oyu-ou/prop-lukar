@@ -105,3 +105,6 @@ add_filter( 'allowed_block_types_all', function( $allowed_blocks, $editor_contex
 
     return array_keys( $all_registered_blocks );
 }, 10, 2 );
+
+// Include some other sections
+include __DIR__ . '/includes/security.php';
