@@ -126,14 +126,14 @@ main .entry-content .pcta-wrapper {
 
 /* Starting positions: all three on top of each other in the middle (joined together) */
 .pcta-img--1 {
-    top: 52%;
+    top: 50%;
     left: 50%;
     transform: translate(-50%, -50%) rotate(0deg) scale(1);
     z-index: 3;
 }
 
 .pcta-img--2 {
-    top: 48%;
+    top: 50%;
     left: 50%;
     transform: translate(-45%, -51%) rotate(13deg) scale(0.98);
     z-index: 2;
