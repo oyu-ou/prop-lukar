@@ -1,11 +1,16 @@
 // Add event listener for content loaded
 document.addEventListener('DOMContentLoaded', () => {
-    // Get each menu item
-    document.querySelectorAll('header .wp-block-navigation-item__content').forEach((link, i) => {
-        // If the link doesn't contain the show class
-        if (!link.classList.contains('show')) {
-            // Animate links when header/menu is visible
-            setTimeout(() => link.classList.add('show'), i * 200); // 200ms stagger per link
-        }
+
+  // group 1 – together
+  document.querySelectorAll('header .logo, .wpml-language-switcher-block, .hero-title')
+    .forEach(el => el.classList.add('show'));
+
+  // group 2 – stagger
+  document.querySelectorAll('nav .wp-block-navigation-item__content')
+    .forEach((el, i) => {
+      setTimeout(() => {
+        el.classList.add('show');
+      }, i * 200);
     });
+
 });
