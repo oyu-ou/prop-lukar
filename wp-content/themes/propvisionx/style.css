@@ -319,12 +319,6 @@ footer {
                 align-items: flex-start;
             }
 
-            footer .left > p {
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-            }
-
             footer .right {
                 align-items: flex-end;
             }
@@ -338,11 +332,28 @@ footer {
                 .wp-site-blocks footer a,
                 footer .blog-name,
                 footer .copyright-year {
-                    font-size: var(--wp--preset--font-size--small) !important;
+                    font-size: calc(var(--wp--preset--font-size--small) - 1px) !important;
                     color: var(--wp--preset--color--grey-2) !important;
                     width: fit-content;
                     margin-top: var(--wp--preset--spacing--10) !important;
                     opacity: 1 !important;
+                }
+
+                footer .wp-block-columns p {
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    margin-top: 0 !important;
+                }
+
+                footer .wp-block-column.center p {
+                    align-items: center;
+                }
+
+
+                footer .wp-block-navigation-item > *:first-child,
+                footer .wp-block-columns p > *:first-child {
+                    margin-top: unset !important;
                 }
 
                 footer a:hover,
@@ -567,6 +578,18 @@ footer hr.wp-block-separator {
         flex-direction: row;
         justify-content: space-between;
         order: 2;
+    }
+
+    footer .wp-block-navigation-item > :first-child,
+    footer .wp-block-columns p > :first-child {
+        margin-top: var(--wp--preset--spacing--10) !important;
+    }
+
+    footer .wp-block-column.center p {
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+        margin-bottom: var(--wp--preset--spacing--10) !important;
     }
 
     :root {
