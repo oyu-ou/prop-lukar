@@ -38,6 +38,15 @@ add_action( 'wp_enqueue_scripts', function() {
         '1.0.0',
         true
     );
+
+    // Enqueue the script for full slider
+    wp_enqueue_script(
+        'propvisionx-full-slider-script',
+        get_template_directory_uri() . '/assets/javascript/section-full-slider.js',
+        [],
+        '1.0.0',
+        true
+    );
 } );
 
 // Do some handling after set up the theme
