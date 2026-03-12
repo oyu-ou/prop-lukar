@@ -1,0 +1,28 @@
+# Copyright (C) 2026 iconate® Gesellschaft für Kommunikation und Medien mbH
+# This file is distributed under the same license as the PACKAGE package.
+msgid ""
+msgstr ""
+"Project-Id-Version: lukar 1.0\n"
+"Report-Msgid-Bugs-To: entwicklung@iconate.de\n"
+"POT-Creation-Date: 2026-03-12 08:55+0100\n"
+"PO-Revision-Date: 2026-03-12 08:55+0100\n"
+"Last-Translator: entwicklung@iconate.de\n"
+"Language-Team: entwicklung@iconate.de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: lukar\n"
+
+#: pattern/language-switcher.php:15
+msgid "Language switcher"
+msgstr ""
+
+#: pattern/language-switcher.php:18
+msgid "Available languages"
+msgstr ""
+
+#: pattern/language-switcher.php:26
+msgid "Change to"
+msgstr ""
