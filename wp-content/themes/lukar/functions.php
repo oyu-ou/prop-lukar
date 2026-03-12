@@ -41,6 +41,12 @@ add_action( 'wp_enqueue_scripts', function() {
     );
 } );
 
+// Add action to init
+add_action( 'init', function() {
+    // Load the language entries
+    load_theme_textdomain('lukar', get_stylesheet_directory() . '/languages');
+} );
+
 // Add action to wp_head
 add_action( 'wp_head', function() {
     // If the user is not logged in
