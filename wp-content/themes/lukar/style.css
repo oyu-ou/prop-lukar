@@ -30,11 +30,18 @@ h1, h2, h3, h4, h5 {
     color: var(--wp--preset--color--black) !important;
 }
 
-.section-title, .section-subtitle, .section-headlines > *, .navigation-text-item__title, .ntb-nav-title {
+.section-title,
+.section-subtitle,
+.section-headlines > *,
+.navigation-text-item__title,
+.ntb-nav-title,
+h1, h2, h3, h4, h5 {
     font-weight: 400;
 }
 
-.section-title {
+.section-title,
+.cb-slide .wp-block-heading,
+.swiper-headline-text {
     font-style: italic;
 }
 
