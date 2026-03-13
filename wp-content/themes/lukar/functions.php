@@ -79,3 +79,15 @@ add_action( 'wp_head', function() {
         <?php
     }
 } );
+
+// Add filter for render block
+add_filter( 'render_block', function( $block_content, $block ) {
+    // Check for specific block names
+    if ( $block['blockName'] === 'core/shortcode'
+        || $block['blockName'] === 'contact-form-7/contact-form-selector' ) {
+        // Process the shortcode
+        return do_shortcode( $block_content );
+    }
+
+    return $block_content;
+}, 10, 2 );

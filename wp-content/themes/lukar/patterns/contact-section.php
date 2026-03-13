@@ -42,9 +42,9 @@ $lang = substr( get_locale(), 0, 2 );
         </div>
         <!-- /wp:buttons -->
 
-        <!-- wp:shortcode -->
-        [contact-form-7 id="5c16227" title="Kontakt"]
-        <!-- /wp:shortcode -->
+        <!-- wp:contact-form-7/contact-form-selector {"id":30,"hash":"5c16227","title":"Kontakt"} -->
+        <div class="wp-block-contact-form-7-contact-form-selector">[contact-form-7 id="5c16227" title="Kontakt"]</div>
+        <!-- /wp:contact-form-7/contact-form-selector -->
     </div>
     <!-- /wp:group -->
 </div>
