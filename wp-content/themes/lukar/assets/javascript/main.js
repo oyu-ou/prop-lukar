@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // If the contact wrapper is shown
                 if (contactButton.ariaExpanded) {
                     // Select the first input and focus it
-                    contactWrapperElement.querySelector('input[type="text"]').focus();
+                    contactWrapperElement.querySelector('input[type="text"]')?.focus();
                 }
             }
         });
