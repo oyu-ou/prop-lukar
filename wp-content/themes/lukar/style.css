@@ -208,3 +208,17 @@ main > .entry-content > *, .wp-block-post-title {
 .swiper-headline-text.is-hidden {
     opacity: 0;
 }
+
+/* video section */
+
+main > .entry-content > .video-section {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    padding: var(--wp--preset--spacing--100) var(--wp--preset--spacing--20) var(--wp--preset--spacing--20) !important;
+}
+
+.video-section figure {
+    overflow: hidden;
+    border-radius: var(--wp--preset--spacing--20);
+}
