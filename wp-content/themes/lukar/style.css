@@ -142,6 +142,25 @@ main > .entry-content > .section-contact {
 }
 
 /* nav text block */
+
+.navigation-text-block {
+    background-color: var(--wp--preset--color--white);
+    max-width: var(--section-wide) !important;
+    z-index: 10;
+}
+
+.navigation-text-block::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, 0);
+    height: 100%;
+    width: 100dvw;
+    background-color: var(--wp--preset--color--white);
+    z-index: -1;
+}
+
 .navigation-text-block__nav {
     max-width: calc((var(--wp--style--global--content-size) - var(--wp--preset--spacing--40)) / 3) !important;
     width: calc((var(--wp--style--global--content-size) - var(--wp--preset--spacing--40)) / 3) !important;
