@@ -38,6 +38,24 @@ document.addEventListener('DOMContentLoaded', () => {
             // Register the observer of the swiper element
             mutationObserver.observe(swiperElement, {attributes: true, attributeFilter: ['class']});
         }
+
+        // Get all heading blocks
+        fullSliderWrapper.querySelectorAll('.wp-block-heading').forEach((blockHeading) => {
+            // Hide this block
+            blockHeading.hidden = 'true';
+        });
+
+        // Create headline text element
+        let swiperHeadlineTextElement = document.createElement('h2');
+        swiperHeadlineTextElement.classList.add('swiper-headline-text');
+
+        // Create headline overlay and append the headline text
+        let swiperHeadlineOverlay = document.createElement('div');
+        swiperHeadlineOverlay.classList.add('swiper-headline-overlay');
+        swiperHeadlineOverlay.append(swiperHeadlineTextElement);
+
+        // Add the headline overlay element into the full slider wrapper
+        fullSliderWrapper.append(swiperHeadlineOverlay);
     });
 
     /**
@@ -67,16 +85,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             return rect.top <= headerHeight + SCROLL_THRESHOLD && rect.top >= -(SCROLL_THRESHOLD);
         }
-
-        // Function to scroll the swiper into the view
-        function scrollSwiperIntoView() {
-            // Define some variables
-            let headerHeight = getHeaderHeight();
-            let targetY = window.scrollY + swiperElement.getBoundingClientRect().top - headerHeight;
-
-            // Scroll to the position
-            window.scrollTo({top: targetY, behavior: 'smooth'});
-        }
         
         // Function for onWheel handling
         function onWheel(event) {
@@ -88,12 +96,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Define the first and last slide
+            // Define variables
+            const now = Date.now();
+            const inCooldown = now - lastSlideTime < SLIDE_COOLDOWN;
             let atFirst = swiper.isBeginning;
             let atLast  = swiper.isEnd;
 
             // Scroll to top and if the first element, scroll normal
-            if (event.deltaY < 0 && atFirst) {
+            if (event.deltaY < 0 && atFirst && !inCooldown) {
                 // Reset the variable
                 scrollBuffer = 0;
 
@@ -101,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             // Scroll to bottom and if the last element, scroll normal
-            if (event.deltaY > 0 && atLast) {
+            if (event.deltaY > 0 && atLast && !inCooldown) {
                 // Reset the variable
                 scrollBuffer = 0;
 
@@ -111,14 +121,8 @@ document.addEventListener('DOMContentLoaded', () => {
             // In all other cases, scrolling
             event.preventDefault();
 
-            // Snap the page precisely into the swiper
-            if (!isSwiperAtViewportTop()) {
-                scrollSwiperIntoView();
-            }
-
             // Check time
-            const now = Date.now();
-            if (now - lastSlideTime < SLIDE_COOLDOWN) {
+            if (inCooldown) {
                 // Reset variable
                 scrollBuffer = 0;
 
@@ -185,6 +189,39 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('wheel', onWheel, {passive: false});
         window.addEventListener('touchstart', onTouchStart, {passive: true});
         window.addEventListener('touchmove', onTouchMove, {passive: false});
+
+        // Get the headline text element
+        let headlineTextElement = document.querySelector('.swiper-headline-text');
+
+        // Function to update the headline
+        function updateHeadline(index, animate = true) {
+            // Define some variables
+            let slide = swiper.slides[index];
+            let newText = slide?.querySelector('.wp-block-heading')?.innerText ?? '';
+
+            // If this call is to animate
+            if (!animate) {
+                headlineTextElement.textContent = newText;
+                return;
+            }
+
+            // Hide the text, change the text and show it
+            headlineTextElement.classList.add('is-hidden');
+
+            setTimeout(() => {
+                headlineTextElement.textContent = newText;
+                headlineTextElement.classList.remove('is-hidden');
+            }, 250);
+        }
+
+        // Init handling to update the headline
+        updateHeadline(swiper.activeIndex, false);
+
+        // Register event after change a slide
+        swiper.on('slideChange', () => {
+            // Update the headline
+            updateHeadline(swiper.activeIndex);
+        });
     }
 
     // Function to get the header height

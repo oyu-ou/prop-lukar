@@ -192,3 +192,19 @@ main > .entry-content > *, .wp-block-post-title {
 .full-slider-section .wp-block-image img {
     width: 100%;
 }
+
+.swiper-headline-overlay {
+    bottom: 0;
+    left: 1rem;
+    pointer-events: none;
+    position: absolute;
+    z-index: 10;
+}
+
+.swiper-headline-text {
+    transition: opacity 0.25s ease;
+}
+
+.swiper-headline-text.is-hidden {
+    opacity: 0;
+}
