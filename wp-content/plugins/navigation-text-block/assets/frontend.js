@@ -83,58 +83,41 @@
 
         // ── 2. Highlight active nav entry on scroll ──────────────────
         // Entry becomes active when the item reaches the viewport center
-        if ( 'IntersectionObserver' in window ) {
-            const observer = new IntersectionObserver( function ( entries ) {
-                entries.forEach( function ( entry ) {
-                    if ( entry.isIntersecting ) {
-                        const activeItem = entry.target.closest( '.navigation-text-item' );
-                        navEntries.forEach( function ( n ) {
-                            n.entry.classList.toggle( 'is-active', n.item === activeItem );
-                        } );
-                        const activeNavEntry = navEntries.find( function ( n ) {
-                            return n.item === activeItem;
-                        } );
-                        if ( activeNavEntry ) {
-                            activeNavEntry.entry.scrollIntoView( { behavior: 'smooth', block: 'nearest' } );
-                        }
+        // Highlight active nav entry based on which item currently contains
+        // the viewport center – works correctly in both scroll directions.
+        function updateActiveEntry() {
+            const mid = window.innerHeight / 2;
+            let activeIndex = -1;
 
-                        // Go through all items and remove class 'is-active'
-                        items.forEach( ( navigationTextItem ) => {
-                            navigationTextItem.classList.remove( 'is-active' );
-                        } );
-
-                        // Add 'is-active' class to current item
-                        activeItem.classList.add('is-active');
-                    }
-                } );
-            }, {
-                root: null,
-                rootMargin: '-40% 0px -40% 0px', // Active when item crosses viewport center
-                threshold: 0,
-            } );
-
-            items.forEach( function ( item ) {
-                const anchor = item.querySelector( '.navigation-text-item__anchor-target' );
-                if ( anchor ) observer.observe( anchor );
-            } );
-
-            // Fallback: if no item is active, activate the first one.
-            // Runs on every scroll so it reliably catches the case where the user
-            // scrolls back to the top before the first item reaches the viewport center.
-            window.addEventListener( 'scroll', function (event) {
-                const hasActive = navEntries.some( function ( n ) {
-                    return n.entry.classList.contains( 'is-active' );
-                } );
-                if ( navEntries.length > 0 && ( ! hasActive || ( this.scrollY === 0 && ! navEntries[ 0 ].entry.classList.contains( 'is-active' ) ) ) ) {
-                    navEntries.forEach( ( navEntry ) => {
-                        navEntry.entry.classList.remove( 'is-active' );
-                        navEntry.item.classList.remove( 'is-active' );
-                    } );
-
-                    navEntries[ 0 ].entry.classList.add( 'is-active' );
-                    navEntries[ 0 ].item.classList.add( 'is-active' );
+            navEntries.forEach( function ( n, index ) {
+                const rect = n.item.getBoundingClientRect();
+                // Item is considered active when the viewport center is within its bounds
+                if ( rect.top <= mid && rect.bottom >= mid ) {
+                    activeIndex = index;
                 }
-            }, { passive: true } );
+            } );
+
+            // Fallback: if no item covers the midpoint (e.g. scrolled to the very top),
+            // activate the first item.
+            if ( activeIndex === -1 ) {
+                activeIndex = 0;
+            }
+
+            navEntries.forEach( function ( n, index ) {
+                n.entry.classList.toggle( 'is-active', index === activeIndex );
+            } );
+
+            // Go through all items and remove class 'is-active'
+            items.forEach( ( navigationTextItem ) => {
+                navigationTextItem.classList.remove( 'is-active' );
+            } );
+
+            // Add 'is-active' class to current item
+            items[activeIndex].closest( '.navigation-text-item' ).classList.add('is-active');
         }
+
+        window.addEventListener( 'scroll', updateActiveEntry, { passive: true } );
+        window.addEventListener( 'resize', updateActiveEntry, { passive: true } );
+        updateActiveEntry();
     }
 } )();
