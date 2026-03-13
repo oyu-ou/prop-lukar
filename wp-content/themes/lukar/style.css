@@ -42,6 +42,7 @@ h1, h2, h3, h4, h5 {
     color: var(--wp--preset--color--grey-1) !important;
 }
 
+/* button */
 
 .wp-block-button a {
     position: relative;
@@ -80,8 +81,13 @@ h1, h2, h3, h4, h5 {
 
 header,
 footer {
-  width: calc(100dvw - (var(--wp--preset--spacing--20) * 2));
-  padding: var(--wp--preset--spacing--20);
+    width: var(--wp--style--global--wide-size);
+    padding: var(--wp--preset--spacing--20);
+}
+
+header {
+    height: calc(var(--wp--preset--spacing--100) - var(--wp--preset--spacing--20) * 2);
+    align-content: center;
 }
 
 header .wp-block-column.logo {
@@ -114,6 +120,19 @@ main > .entry-content {
     width: 100%;
 }
 
+main > .entry-content > *:not(.video-section):not(.full-slider-section) {
+    width: 100dvw;
+    padding-left: unset !important;
+    padding-right: unset !important;
+    color: var(--wp--preset--color--white) !important;
+}
+
+.wp-block-post-title,
+main > .entry-content > *:not(.video-section):not(.full-slider-section) > * {
+    max-width: var(--section-wide) !important;
+    margin: 0 auto !important;
+}
+
 main > .entry-content > *:not(.video-section):not(.full-slider-section):not(.section-contact),
 .wp-block-post-title,
 main > .entry-content > .section-contact > * {
@@ -134,11 +153,7 @@ main > .entry-content > .section-contact .section-subtitle {
 }
 
 main > .entry-content > .section-contact {
-    width: 100dvw;
-    padding-left: unset !important;
-    padding-right: unset !important;
     background-color: var(--wp--preset--color--black);
-    color: var(--wp--preset--color--white) !important;
 }
 
 /* nav text block */
@@ -174,7 +189,6 @@ main > .entry-content > .section-contact {
 /* full layout */
 
 main > .entry-content > .full-slider-section,
-main > .entry-content > .video-section,
 .full-slider-section .swiper-slide {
     padding: 0 !important;
     height: 100dvh;
