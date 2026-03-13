@@ -246,15 +246,16 @@ main > .entry-content > *, .wp-block-post-title {
 }
 
 .swiper-headline-overlay {
-    bottom: 0;
-    left: 1rem;
     pointer-events: none;
+    bottom: 0;
+    left: 0;
     position: absolute;
     z-index: 10;
 }
 
 .swiper-headline-text {
-    transition: opacity 0.25s ease;
+    margin: var(--wp--preset--spacing--20) !important;
+    transition: var(--transition);
 }
 
 .swiper-headline-text.is-hidden {
