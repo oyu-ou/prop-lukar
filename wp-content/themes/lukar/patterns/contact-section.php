@@ -1,3 +1,19 @@
+<?php
+/**
+ * Title: Contact section
+ * Slug: lukar/contact-section
+ * Categories: content
+ * Description: Print the contact section
+ * Inserter: false
+ *
+ * @package iconate
+ * @subpackage lukar
+ */
+
+// Get current language
+$lang = substr( get_locale(), 0, 2 );
+?>
+
 <!-- wp:group {"className":"contact-section","layout":{"type":"constrained"}} -->
 <div class="wp-block-group contact-section">
     <!-- wp:buttons -->
@@ -5,7 +21,7 @@
         <!-- wp:button {"tagName":"button","className":"sticky"} -->
         <div class="wp-block-button sticky">
             <button type="button" class="wp-block-button__link" aria-expanded="false" aria-controls="contact-section-wrapper">
-                Kontakt aufnehmen
+                <?php echo __( 'Contact us', 'lukar' ); ?>
             </button>
         </div>
         <!-- /wp:button -->
@@ -19,7 +35,7 @@
             <!-- wp:button {"tagName":"button"} -->
             <div class="wp-block-button">
                 <button type="button" class="wp-block-button__link close-contact-form-section">
-                    Schließen
+                    <?php echo __( 'Close', 'lukar' ); ?>
                 </button>
             </div>
             <!-- /wp:button -->

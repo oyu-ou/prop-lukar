@@ -26,3 +26,27 @@ msgstr ""
 #: pattern/language-switcher.php:26
 msgid "Change to"
 msgstr ""
+
+#: pattern/log-in-button.php:18
+msgid "log in"
+msgstr ""
+
+#: pattern/footer-navigation.php:35
+msgid "Privacy"
+msgstr ""
+
+#: pattern/footer-navigation.php:36
+msgid "Imprint"
+msgstr ""
+
+#: pattern/footer-navigation.php:37
+msgid "Terms and conditions"
+msgstr ""
+
+#: pattern/contact-section.php:24
+msgid "Contact us"
+msgstr ""
+
+#: pattern/contact-section.php:38
+msgid "Close"
+msgstr ""

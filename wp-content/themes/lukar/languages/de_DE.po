@@ -27,3 +27,27 @@ msgstr "Verfügbare Sprachen"
 #: pattern/language-switcher.php:26
 msgid "Change to"
 msgstr "Wechseln zu"
+
+#: pattern/log-in-button.php:18
+msgid "log in"
+msgstr "einloggen"
+
+#: pattern/footer-navigation.php:35
+msgid "Privacy"
+msgstr "Datenschutz"
+
+#: pattern/footer-navigation.php:36
+msgid "Imprint"
+msgstr "Impressum"
+
+#: pattern/footer-navigation.php:37
+msgid "Terms and conditions"
+msgstr "AGBs"
+
+#: pattern/contact-section.php:24
+msgid "Contact us"
+msgstr "Kontakt aufnehmen"
+
+#: pattern/contact-section.php:38
+msgid "Close"
+msgstr "Schließen"
