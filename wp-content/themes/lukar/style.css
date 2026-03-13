@@ -275,3 +275,29 @@ main > .entry-content > .video-section {
     overflow: hidden;
     border-radius: var(--wp--preset--spacing--20);
 }
+
+
+@media (max-width: 768px) {
+    :root {
+        --wp--style--global--content-size: calc(100dvw - (var(--wp--preset--spacing--20) * 2));
+        --wp--style--global--wide-size: calc(100dvw - (var(--wp--preset--spacing--20) * 2));
+        --section-wide: calc(100dvw - (var(--wp--preset--spacing--20) * 2));
+    }
+
+    main > .entry-content > .navigation-text-block > * {
+         margin: unset !important;
+    }
+
+    .navigation-text-block__nav, .ntb-nav-counter,
+    .navigation-text-block__content {
+        width: fit-content !important;
+    }
+
+     main > .entry-content > .navigation-text-block > .navigation-text-block__nav {
+        margin-right: calc(var(--wp--preset--spacing--40) / 2) !important;
+    }
+
+     main > .entry-content > .navigation-text-block > .navigation-text-block__content {
+        margin-left: calc(var(--wp--preset--spacing--40) / 2) !important;
+    }
+}
