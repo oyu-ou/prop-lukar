@@ -175,6 +175,21 @@ main > .entry-content > .section-contact {
     background-color: var(--wp--preset--color--black);
 }
 
+#contact-section-wrapper {
+    background-color: #fff;
+    height: 100vh;
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 20vw;
+    z-index: 201;
+}
+
+#contact-section-wrapper[aria-hidden="true"] {
+    opacity: 0;
+    width: 0;
+}
+
 /* nav text block */
 
 .navigation-text-block {

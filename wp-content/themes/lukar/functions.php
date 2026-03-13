@@ -10,6 +10,15 @@ add_action( 'wp_enqueue_scripts', function() {
         '1.0.0'
     );
 
+    // Enqueue the main script file
+    wp_enqueue_script(
+        'lukar-main-script',
+        get_theme_file_uri( '/assets/javascript/main.js' ),
+        [],
+        '1.0.0',
+        true
+    );
+
     // Enqueue style and scripts for cookie consent
     wp_enqueue_script(
         'frontend-cc-config',
