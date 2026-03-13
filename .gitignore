@@ -86,6 +86,7 @@ dw_php_codehinting.config
 # add exception for own plugins
 !/wp-content/plugins
 /wp-content/plugins/*
+!/wp-content/plugins/contact-form-7-math-captcha
 !/wp-content/plugins/navigation-text-block
 /wp-content/plugins/navigation-text-block/node_modules/*
 !/wp-content/plugins/product-cta-block

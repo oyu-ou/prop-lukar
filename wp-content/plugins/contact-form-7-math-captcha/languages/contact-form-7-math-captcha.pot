@@ -1,0 +1,29 @@
+# Copyright (C) 2024 iconate® Gesellschaft für Kommunikation und Medien mbH
+# This file is distributed under the same license as the PACKAGE package.
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Contact-Form-7-math-captcha 1.0\n"
+"Report-Msgid-Bugs-To: entwicklung@iconate.de\n"
+"POT-Creation-Date: 2024-02-26 11:45+0100\n"
+"PO-Revision-Date: 2024-02-26 11:45+0100\n"
+"Last-Translator: entwicklung@iconate.de\n"
+"Language-Team: entwicklung@iconate.de\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+"X-Generator: Eazy Po 0.9.5.3\n"
+
+msgid "Incorrect answer. Please try again."
+msgstr ""
+
+msgid "No correct math captcha fields found in the request!"
+msgstr ""
+
+msgid "The math captcha has detected a too fast submission!"
+msgstr ""
+
+msgid "Add %d with %d ="
+msgstr ""
