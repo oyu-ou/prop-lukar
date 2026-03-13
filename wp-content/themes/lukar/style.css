@@ -19,6 +19,8 @@
     --wp--style--global--content-size: calc(100dvw - (var(--wp--preset--spacing--20) * 2));
     --wp--style--global--wide-size: calc(100dvw - (var(--wp--preset--spacing--20) * 2));
     --section-wide: calc(var(--wp--style--global--wide-size) - (var(--wp--preset--spacing--100) * 2));
+
+    --button-arrow: url("data:image/svg+xml,%0A%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='5.834' fill='none' overflow='visible'%3E%3Cg%3E%3Cpath d='M 10 2.837 L 0 2.837' fill='transparent' stroke-width='0.85' stroke='rgb(255, 255, 255)' stroke-miterlimit='10'%3E%3C/path%3E%3Cpath d='M 6.979 0 L 9.979 2.917 L 6.979 5.834' fill='transparent' stroke-width='0.85' stroke='rgb(255, 255, 255)' stroke-miterlimit='10'%3E%3C/path%3E%3C/g%3E%3C/svg%3E");
 }
 
 a,
@@ -38,6 +40,40 @@ h1, h2, h3, h4, h5 {
 
 .section-subtitle {
     color: var(--wp--preset--color--grey-1) !important;
+}
+
+
+.wp-block-button a {
+    position: relative;
+    font-size: var(--wp--preset--font-size--small);
+    padding: unset;
+    border: unset;
+    border-radius: 0;
+    background-color: transparent;
+}
+
+.wp-block-button a::after {
+    content: none;
+}
+
+
+.wp-block-button a::before {
+    content: "";
+    position: absolute;
+    display: block;
+    left: calc(0px - var(--wp--preset--spacing--10) * 2);
+    width: var(--wp--preset--spacing--10);
+    height: var(--wp--preset--spacing--10);
+    top: 50%;
+    transform: translate(0, -50%);
+    background-image: var(--button-arrow);
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: var(--transition);
+}
+
+.wp-block-button a:hover::before {
+    transform: translate(0, -50%) rotate(-45deg);
 }
 
 /* header / footer */
