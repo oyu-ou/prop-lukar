@@ -51,7 +51,18 @@ h1, h2, h3, h4, h5 {
 
 /* button */
 
-.wp-block-button a {
+.wp-block-button.sticky {
+    position: fixed;
+    background-color: var(--wp--preset--color--white);
+    border: .5px solid var(--wp--preset--color--black);
+    right: var(--wp--preset--spacing--20);
+    bottom: var(--wp--preset--spacing--20);
+    padding: calc(var(--wp--preset--spacing--10) / 1.5) var(--wp--preset--spacing--10);
+    padding-left: calc(var(--wp--preset--spacing--10) * 3);
+    z-index: 10;
+}
+
+.wp-block-button button {
     position: relative;
     font-size: var(--wp--preset--font-size--small);
     padding: unset;
@@ -60,12 +71,11 @@ h1, h2, h3, h4, h5 {
     background-color: transparent;
 }
 
-.wp-block-button a::after {
+.wp-block-button button::after {
     content: none;
 }
 
-
-.wp-block-button a::before {
+.wp-block-button button::before {
     content: "";
     position: absolute;
     display: block;
@@ -80,20 +90,8 @@ h1, h2, h3, h4, h5 {
     transition: var(--transition);
 }
 
-.wp-block-button a:hover::before {
+.wp-block-button button:hover::before {
     transform: translate(0, -50%) rotate(-45deg);
-}
-
-
-.wp-block-button.sticky {
-    position: fixed;
-    background-color: var(--wp--preset--color--white);
-    border: .5px solid var(--wp--preset--color--black);
-    right: var(--wp--preset--spacing--20);
-    bottom: var(--wp--preset--spacing--20);
-    padding: calc(var(--wp--preset--spacing--10) / 1.5) var(--wp--preset--spacing--10);
-    padding-left: calc(var(--wp--preset--spacing--10) * 3);
-    z-index: 10;
 }
 
 /* header / footer */
