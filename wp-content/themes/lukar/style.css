@@ -62,7 +62,8 @@ h1, h2, h3, h4, h5 {
     z-index: 10;
 }
 
-.wp-block-button button {
+.wp-block-button button,
+.wp-block-button a {
     position: relative;
     font-size: var(--wp--preset--font-size--small);
     padding: unset;
@@ -71,11 +72,13 @@ h1, h2, h3, h4, h5 {
     background-color: transparent;
 }
 
-.wp-block-button button::after {
+.wp-block-button button::after,
+.wp-block-button a::after {
     content: none;
 }
 
-.wp-block-button button::before {
+.wp-block-button button::before,
+.wp-block-button a::before {
     content: "";
     position: absolute;
     display: block;
@@ -90,7 +93,8 @@ h1, h2, h3, h4, h5 {
     transition: var(--transition);
 }
 
-.wp-block-button button:hover::before {
+.wp-block-button button:hover::before,
+.wp-block-button a:hover::before {
     transform: translate(0, -50%) rotate(-45deg);
 }
 
