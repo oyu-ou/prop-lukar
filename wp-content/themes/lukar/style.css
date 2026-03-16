@@ -146,19 +146,12 @@ main > .entry-content > *:not(.video-section):not(.full-slider-section) {
     color: var(--wp--preset--color--white) !important;
 }
 
-.wp-block-post-title,
-main > .entry-content > *:not(.video-section):not(.full-slider-section) > * {
-    max-width: var(--section-wide) !important;
-    margin: 0 auto !important;
-}
-
 main > .entry-content > *:not(.video-section):not(.full-slider-section):not(.section-contact),
 .wp-block-post-title,
 main > .entry-content > .section-contact > * {
     max-width: var(--section-wide) !important;
     margin: 0 auto !important;
 }
-
 
 main > .entry-content > .section-contact p,
 main > .entry-content > .section-contact span,
