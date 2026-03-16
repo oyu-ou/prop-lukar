@@ -209,7 +209,7 @@ header {
     header .wp-block-columns .wp-block-column.right {
         display: flex;
         justify-content: end;
-        grid-gap: var(--wp--preset--spacing--40);
+        grid-gap: 4rem;
     }
 
     .logo {
@@ -249,11 +249,12 @@ header {
         }
 
         header .wpml-language-switcher-block ul.hasSpacing.isHorizontal li:has(a) {
-            color: var(--wp--preset--color--grey-2);
+            opacity: .5;
+            transition: var(--transition);
         }
 
         header .wpml-language-switcher-block ul.hasSpacing.isHorizontal li:has(a):hover {
-            color: var(--wp--preset--color--black);
+            opacity: 1;
         }
 
         header .wpml-language-switcher-block ul.hasSpacing.isHorizontal li:not(:last-child) {
