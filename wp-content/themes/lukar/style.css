@@ -52,19 +52,39 @@ h1, h2, h3, h4, h5 {
 
 /* button */
 
-.wp-block-button.sticky {
-    position: fixed;
-    background-color: var(--wp--preset--color--white);
-    border: .5px solid var(--wp--preset--color--black);
-    right: var(--wp--preset--spacing--20);
-    bottom: var(--wp--preset--spacing--20);
-    padding: calc(var(--wp--preset--spacing--10) / 1.5) var(--wp--preset--spacing--10);
-    padding-left: calc(var(--wp--preset--spacing--10) * 3);
-    z-index: 10;
+.wp-block-buttons {
+    position: relative;
 }
 
-.wp-block-button button,
-.wp-block-button a {
+.wp-block-button {
+    padding: calc(var(--wp--preset--spacing--10) / 1.5) var(--wp--preset--spacing--10);
+    padding-left: calc(var(--wp--preset--spacing--10) * 3);
+    background-color: var(--wp--preset--color--white);
+    z-index: 15;
+}
+
+.wp-block-buttons::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    pointer-events: none;
+    z-index: -1;
+    display: block;
+}
+
+.wp-block-button.sticky {
+    position: fixed;
+    right: var(--wp--preset--spacing--20);
+    bottom: var(--wp--preset--spacing--20);
+    border: .5px solid var(--wp--preset--color--black);
+}
+
+.wp-block-button .wp-block-button__link {
     position: relative;
     font-size: var(--wp--preset--font-size--small);
     padding: unset;
@@ -73,13 +93,11 @@ h1, h2, h3, h4, h5 {
     background-color: transparent;
 }
 
-.wp-block-button button::after,
-.wp-block-button a::after {
+.wp-block-button .wp-block-button__link::after {
     content: none;
 }
 
-.wp-block-button button::before,
-.wp-block-button a::before {
+.wp-block-button .wp-block-button__link::before {
     content: "";
     position: absolute;
     display: block;
@@ -94,8 +112,7 @@ h1, h2, h3, h4, h5 {
     transition: var(--transition);
 }
 
-.wp-block-button button:hover::before,
-.wp-block-button a:hover::before {
+.wp-block-button .wp-block-button__link:hover::before {
     transform: translate(0, -50%) rotate(-45deg);
 }
 
@@ -146,6 +163,21 @@ header .wp-block-columns .wp-block-column.center {
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     z-index: 0;
+}
+
+.wp-site-blocks::after {
+  content: "";
+  position: fixed;
+  top: var(--wp--preset--spacing--20);
+  left: 50%;
+  width: 310px;
+  height: 35px;
+  border-radius: 35px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transform: translate(-50%, 0);
+  pointer-events: none;
+  z-index: 10;
 }
 
 footer {
