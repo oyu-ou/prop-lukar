@@ -21,6 +21,7 @@
     --section-wide: calc(var(--wp--style--global--wide-size) - (var(--wp--preset--spacing--100) * 2));
 
     --button-arrow: url("data:image/svg+xml,%0A%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='5.834' fill='none' overflow='visible'%3E%3Cg%3E%3Cpath d='M 10 2.837 L 0 2.837' fill='transparent' stroke-width='0.85' stroke='rgb(255, 255, 255)' stroke-miterlimit='10'%3E%3C/path%3E%3Cpath d='M 6.979 0 L 9.979 2.917 L 6.979 5.834' fill='transparent' stroke-width='0.85' stroke='rgb(255, 255, 255)' stroke-miterlimit='10'%3E%3C/path%3E%3C/g%3E%3C/svg%3E");
+    --button-x: url("data:image/svg+xml,%0A%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' fill='none' overflow='visible'%3E%3Cg%3E%3Cpath d='M 0 0 L 4 4 L 8 8' fill='transparent' stroke='rgb(255, 255, 255)' stroke-linecap='round'%3E%3C/path%3E%3Cpath d='M 8 0 L 4 4 L 0 8' fill='transparent' stroke='rgb(255, 255, 255)' stroke-linecap='round'%3E%3C/path%3E%3C/g%3E%3C/svg%3E");
 }
 
 a,
@@ -109,24 +110,42 @@ footer {
 header {
     /*height: calc(var(--wp--preset--spacing--100) - var(--wp--preset--spacing--20) * 2);*/
     align-content: center;
+    background-color: transparent;
+    mix-blend-mode: difference
 }
 
 header .wp-block-column.logo {
     filter: invert(1);
 }
 
-header .wp-block-column.logo,
-header .wp-block-column.right {
+header .wp-block-column.logo > *,
+header .wp-block-column.right > *{
     max-width: 30%;
+    
 }
 
 header .wp-block-columns .wp-block-column.right {
     grid-gap: var(--wp--preset--spacing--40);
 }
 
+header .wp-block-columns {
+    justify-content: space-between;
+    position: relative;
+}
+
 header .wp-block-columns .wp-block-column.center {
+    position: absolute;
+    top: 50%;
+    right: 50%;
+    transform: translate(50%, -50%);
     display: flex;
-    justify-content: center;   
+    justify-content: center;
+    padding: var(--wp--preset--spacing--10) calc(var(--wp--preset--spacing--10) * 1.5);
+    border-radius: var(--wp--preset--spacing--40);
+    background: #00000050;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 0;
 }
 
 footer {
@@ -180,21 +199,6 @@ main > .entry-content > .section-contact .section-subtitle {
 
 main > .entry-content > .section-contact {
     background-color: var(--wp--preset--color--black);
-}
-
-#contact-section-wrapper {
-    background-color: #fff;
-    height: 100vh;
-    position: fixed;
-    right: 0;
-    top: 0;
-    width: 20vw;
-    z-index: 201;
-}
-
-#contact-section-wrapper[aria-hidden="true"] {
-    opacity: 0;
-    width: 0;
 }
 
 /* nav text block */
@@ -298,6 +302,75 @@ main > .entry-content > .video-section {
     border-radius: var(--wp--preset--spacing--20);
 }
 
+/* contact overlay */
+
+#contact-section-wrapper[aria-hidden="true"] {
+    opacity: 0;
+    width: 0;
+}
+
+#contact-section-wrapper {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 20vw;
+    height: 100vh;
+    padding: var(--wp--preset--spacing--20);
+    margin: 0;
+    background-color: var(--wp--preset--color--black);
+    z-index: 102;
+    transition: var(--transition);
+}
+
+.wp-block-contact-form-7-contact-form-selector,
+.wp-block-contact-form-7-contact-form-selector > *,
+.wp-block-contact-form-7-contact-form-selector > * > * {
+    height: 100%;
+    margin: 0 !important;
+}
+
+#contact-section-wrapper,
+#contact-section-wrapper form {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+#contact-section-wrapper form *,
+#contact-section-wrapper form p {
+    color: var(--wp--preset--color--white) !important;
+    font-size: var(--wp--preset--font-size--regular);
+}
+
+#contact-section-wrapper form .contact-headline p {
+    font-size: var(--wp--preset--font-size--x-large) !important;
+    font-weight: 400;
+    font-style: italic;
+    line-height: var(--line-height-regular);
+    letter-spacing: -0.03px;
+}
+
+/* close button */
+
+#contact-section-wrapper button {
+    margin-top: var(--wp--preset--spacing--20);
+    mix-blend-mode: difference;
+}
+
+#contact-section-wrapper button::before {
+    background-image: var(--button-x);
+}
+
+#contact-section-wrapper .wp-block-buttons {
+    margin: 0 !important;
+    margin-top: var(--wp--preset--spacing--20) !important;
+    margin-left: auto !important;
+    padding: calc(var(--wp--preset--spacing--10) / 1.5) var(--wp--preset--spacing--10);
+}
+
+.wp-block-button button.close-contact-form-section:hover::before {
+  transform: translate(0, -50%) rotate(-90deg);
+}
 
 @media (max-width: 768px) {
     :root {

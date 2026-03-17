@@ -30,6 +30,10 @@ $lang = substr( get_locale(), 0, 2 );
 
     <!-- wp:group {"layout":{"type":"constrained"}} -->
     <div id="contact-section-wrapper" class="wp-block-group" aria-hidden="true">
+        <!-- wp:contact-form-7/contact-form-selector {"id":30,"hash":"5c16227","title":"Kontakt"} -->
+        <div class="wp-block-contact-form-7-contact-form-selector">[contact-form-7 id="5c16227" title="Kontakt"]</div>
+        <!-- /wp:contact-form-7/contact-form-selector -->
+
         <!-- wp:buttons -->
         <div class="wp-block-buttons">
             <!-- wp:button {"tagName":"button"} -->
@@ -41,10 +45,6 @@ $lang = substr( get_locale(), 0, 2 );
             <!-- /wp:button -->
         </div>
         <!-- /wp:buttons -->
-
-        <!-- wp:contact-form-7/contact-form-selector {"id":30,"hash":"5c16227","title":"Kontakt"} -->
-        <div class="wp-block-contact-form-7-contact-form-selector">[contact-form-7 id="5c16227" title="Kontakt"]</div>
-        <!-- /wp:contact-form-7/contact-form-selector -->
     </div>
     <!-- /wp:group -->
 </div>
