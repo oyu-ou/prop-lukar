@@ -254,13 +254,13 @@ main > .entry-content > .section-contact {
 }
 
 .navigation-text-block__nav {
-    max-width: calc((var(--wp--style--global--content-size) - var(--wp--preset--spacing--40)) / 3) !important;
-    width: calc((var(--wp--style--global--content-size) - var(--wp--preset--spacing--40)) / 3) !important;
+    max-width: calc((var(--section-wide) - (var(--wp--preset--spacing--40) * 2)) / 3) !important;
+    width: calc((var(--section-wide) - (var(--wp--preset--spacing--40) * 2)) / 3) !important;
 }
 
 .navigation-text-block__content {
-    max-width: calc((var(--wp--style--global--content-size) - var(--wp--preset--spacing--40)) / 3 * 2) !important;
-    width: calc((var(--wp--style--global--content-size) - var(--wp--preset--spacing--40)) / 3 * 2) !important;
+    max-width: calc(100% / 3 * 2) !important;
+    width: calc(100% / 3 * 2) !important;
 }
 
 /* full layout */
