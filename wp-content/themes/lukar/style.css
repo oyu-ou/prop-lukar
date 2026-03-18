@@ -404,10 +404,18 @@ main > .entry-content > .video-section {
     margin-top: var(--wp--preset--spacing--10) !important;
 }
 
-#contact-section-wrapper form label:has(input, textarea) {
+#contact-section-wrapper form label:has(input, textarea),
+#contact-section-wrapper form label:has(input, textarea) input,
+#contact-section-wrapper form label:has(input, textarea) textarea {
     position: relative;
     height: var(--wp--preset--spacing--40);
     font-size: var(--wp--preset--font-size--medium) !important;
+    transition: var(--transition);
+}
+
+#contact-section-wrapper form label:has(input, textarea) input,
+#contact-section-wrapper form label:has(input, textarea) textarea {
+    color: var(--wp--preset--color--white) !important;
 }
 
 #contact-section-wrapper form label:has(textarea) {
@@ -450,6 +458,11 @@ main > .entry-content > .video-section {
     border-bottom: 1px solid var(--wp--preset--color--grey-2);
 }
 
+#contact-section-wrapper form label:focus-within:not(:has(span.enc-math-captcha)){
+    font-size: calc(var(--wp--preset--font-size--small) - 4px) !important;
+    line-height: 0.1;
+}
+
 #contact-section-wrapper form p,
 #contact-section-wrapper form p:has(input[type="checkbox"]) {
     margin-top: var(--wp--preset--spacing--20) !important;
@@ -489,7 +502,6 @@ main > .entry-content > .video-section {
 #contact-section-wrapper form input[type="checkbox"]:checked {
     background-color: var(--wp--preset--color--white);
     border: 1px solid var(--wp--preset--color--white);
-    
 }
 
 #contact-section-wrapper form p:has(.text-595-wrap) {
@@ -509,6 +521,7 @@ main > .entry-content > .video-section {
 #contact-section-wrapper form span.enc-math-captcha {
     display: flex;
     flex-direction: row;
+    align-items: center;
     margin-top: var(--wp--preset--spacing--20);
     font-size: var(--wp--preset--font-size--medium) !important;
     color: var(--wp--preset--color--grey-1) !important;
@@ -516,6 +529,7 @@ main > .entry-content > .video-section {
 
 #contact-section-wrapper form span.enc-math-captcha > input {
     width: var(--wp--preset--spacing--40);
+    margin-left: var(--wp--preset--spacing--10);
 }
 
 #contact-section-wrapper form input[type="submit"] {
