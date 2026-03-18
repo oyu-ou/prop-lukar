@@ -354,9 +354,14 @@ main > .entry-content > .video-section {
     transition: var(--transition);
 }
 
+#contact-section-wrapper .hidden-fields-container {
+    display: none;
+}
+
 .wp-block-contact-form-7-contact-form-selector,
 .wp-block-contact-form-7-contact-form-selector > *,
 .wp-block-contact-form-7-contact-form-selector > * > * {
+    width: 100%;
     height: 100%;
     margin: 0 !important;
 }
@@ -368,10 +373,8 @@ main > .entry-content > .video-section {
     justify-content: flex-start;
 }
 
-#contact-section-wrapper form *,
-#contact-section-wrapper form p {
-    color: var(--wp--preset--color--white) !important;
-    font-size: var(--wp--preset--font-size--regular);
+#contact-section-wrapper form > *:not(.contact-headline):first-of-type {
+  margin-top: auto !important;
 }
 
 #contact-section-wrapper form .contact-headline p {
@@ -380,6 +383,57 @@ main > .entry-content > .video-section {
     font-style: italic;
     line-height: var(--line-height-regular);
     letter-spacing: -0.03px;
+    color: var(--wp--preset--color--white) !important;
+}
+
+#contact-section-wrapper form > * {
+    margin-top: var(--wp--preset--spacing--10) !important;
+}
+
+#contact-section-wrapper form label:has(input, textarea) {
+    position: relative;
+    height: var(--wp--preset--spacing--40);
+    font-size: var(--wp--preset--font-size--medium) !important;
+}
+
+#contact-section-wrapper form label:has(textarea) {
+    height: calc(var(--wp--preset--spacing--40) * 2);
+}
+
+#contact-section-wrapper form p {
+    display: block;
+    color: var(--wp--preset--color--grey-2) !important;
+}
+
+#contact-section-wrapper form *,
+#contact-section-wrapper form p,
+#contact-section-wrapper form input,
+#contact-section-wrapper form label span {
+    display: block;
+    color: var(--wp--preset--color--grey-2) !important;
+    font-size: var(--wp--preset--font-size--small) !important;
+    width: 100%;
+    padding: 0;
+    border: unset;
+    outline: unset;
+}
+
+#contact-section-wrapper form label > span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: -1;
+}
+
+#contact-section-wrapper form input {
+    height: calc(var(--wp--preset--spacing--40) - var(--wp--preset--spacing--10));
+    border-bottom: 1px solid var(--wp--preset--color--grey-2);
+}
+
+#contact-section-wrapper form textarea {
+    height: calc(var(--wp--preset--spacing--40) * 2);
+    border-bottom: 1px solid var(--wp--preset--color--grey-2);
 }
 
 /* close button */
