@@ -358,7 +358,7 @@ main > .entry-content > .video-section {
     position: fixed;
     right: 0;
     top: 0;
-    width: 20vw;
+    width: 25rem;
     height: 100vh;
     padding: var(--wp--preset--spacing--20);
     margin: 0;
@@ -561,8 +561,6 @@ main > .entry-content > .video-section {
   transform: translate(0, -50%) rotate(-90deg);
 }
 
-.wp-block-button .wp-block-button__link:hover::before,
-
 @media (max-width: 768px) {
     :root {
         --wp--style--global--content-size: calc(100dvw - (var(--wp--preset--spacing--20) * 2));
@@ -585,5 +583,9 @@ main > .entry-content > .video-section {
 
      main > .entry-content > .navigation-text-block > .navigation-text-block__content {
         margin-left: calc(var(--wp--preset--spacing--40) / 2) !important;
+    }
+
+    #contact-section-wrapper {
+        width: 100%;
     }
 }
