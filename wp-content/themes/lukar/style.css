@@ -436,6 +436,31 @@ main > .entry-content > .video-section {
     border-bottom: 1px solid var(--wp--preset--color--grey-2);
 }
 
+#contact-section-wrapper form label:has(input[type="checkbox"]) {
+    display: flex;
+    flex-direction: row;
+    grid-gap: var(--wp--preset--spacing--10);
+}
+
+.wpcf7-checkbox span.wpcf7-list-item {
+    margin: 0;
+}
+
+#contact-section-wrapper form input[type="checkbox"] {
+    width: var(--wp--preset--spacing--20);
+    height: var(--wp--preset--spacing--20);
+    margin: 1px;
+    border: 1px solid var(--wp--preset--color--grey-2);
+    outline: none !important;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 0;
+}
+
+#contact-section-wrapper form label:has(input[type="checkbox"]) > * {
+    position: relative;
+}
+
 /* close button */
 
 #contact-section-wrapper button {
