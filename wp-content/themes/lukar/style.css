@@ -602,4 +602,10 @@ main > .entry-content > .video-section {
     #contact-section-wrapper {
         width: 100%;
     }
+
+    #contact-section-wrapper form label:has(input, textarea),
+    #contact-section-wrapper form label:has(input, textarea) input,
+    #contact-section-wrapper form label:has(input, textarea) textarea {
+        height: calc(var(--wp--preset--spacing--40) + var(--wp--preset--spacing--10));
+    }
 }
