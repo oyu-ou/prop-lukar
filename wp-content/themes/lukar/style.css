@@ -22,6 +22,14 @@
 
     --button-arrow: url("data:image/svg+xml,%0A%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='5.834' fill='none' overflow='visible'%3E%3Cg%3E%3Cpath d='M 10 2.837 L 0 2.837' fill='transparent' stroke-width='0.85' stroke='rgb(255, 255, 255)' stroke-miterlimit='10'%3E%3C/path%3E%3Cpath d='M 6.979 0 L 9.979 2.917 L 6.979 5.834' fill='transparent' stroke-width='0.85' stroke='rgb(255, 255, 255)' stroke-miterlimit='10'%3E%3C/path%3E%3C/g%3E%3C/svg%3E");
     --button-x: url("data:image/svg+xml,%0A%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' fill='none' overflow='visible'%3E%3Cg%3E%3Cpath d='M 0 0 L 4 4 L 8 8' fill='transparent' stroke='rgb(255, 255, 255)' stroke-linecap='round'%3E%3C/path%3E%3Cpath d='M 8 0 L 4 4 L 0 8' fill='transparent' stroke='rgb(255, 255, 255)' stroke-linecap='round'%3E%3C/path%3E%3C/g%3E%3C/svg%3E");
+    --icon-check: url("data:image/svg+xml,%0A%3Csvg width='7' height='6' viewBox='0 0 7 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0.707092 2.7002L2.70709 4.7002L5.70709 0.700195' stroke='white' stroke-linecap='square'/%3E%3C/svg%3E%0A");
+}
+
+*[aria-hidden="true"],
+.wpcf7-spinner {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
 a,
@@ -56,7 +64,8 @@ h1, h2, h3, h4, h5 {
     position: relative;
 }
 
-.wp-block-button {
+.wp-block-button,
+#contact-section-wrapper form p:has(input[type="submit"]) {
     padding: calc(var(--wp--preset--spacing--10) / 1.5) var(--wp--preset--spacing--10);
     padding-left: calc(var(--wp--preset--spacing--10) * 3);
     background-color: var(--wp--preset--color--white);
@@ -84,7 +93,9 @@ h1, h2, h3, h4, h5 {
     border: .5px solid var(--wp--preset--color--black);
 }
 
-.wp-block-button .wp-block-button__link {
+.wp-block-button .wp-block-button__link,
+#contact-section-wrapper form p:has(input[type="submit"]),
+#contact-section-wrapper form input[type="submit"] {
     position: relative;
     font-size: var(--wp--preset--font-size--small);
     padding: unset;
@@ -97,7 +108,8 @@ h1, h2, h3, h4, h5 {
     content: none;
 }
 
-.wp-block-button .wp-block-button__link::before {
+.wp-block-button .wp-block-button__link::before,
+#contact-section-wrapper form p:has(input[type="submit"])::before {
     content: "";
     position: absolute;
     display: block;
@@ -112,7 +124,8 @@ h1, h2, h3, h4, h5 {
     transition: var(--transition);
 }
 
-.wp-block-button .wp-block-button__link:hover::before {
+.wp-block-button .wp-block-button__link:hover::before,
+#contact-section-wrapper form p:has(input[type="submit"]):hover::before {
     transform: translate(0, -50%) rotate(-45deg);
 }
 
@@ -375,6 +388,7 @@ main > .entry-content > .video-section {
 
 #contact-section-wrapper form > *:not(.contact-headline):first-of-type {
   margin-top: auto !important;
+  color: var(--wp--preset--color--grey-1) !important;
 }
 
 #contact-section-wrapper form .contact-headline p {
@@ -386,7 +400,7 @@ main > .entry-content > .video-section {
     color: var(--wp--preset--color--white) !important;
 }
 
-#contact-section-wrapper form > * {
+#contact-section-wrapper form > p:has(input, textarea) {
     margin-top: var(--wp--preset--spacing--10) !important;
 }
 
@@ -402,7 +416,7 @@ main > .entry-content > .video-section {
 
 #contact-section-wrapper form p {
     display: block;
-    color: var(--wp--preset--color--grey-2) !important;
+    color: var(--wp--preset--color--grey-1) !important;
 }
 
 #contact-section-wrapper form *,
@@ -436,52 +450,118 @@ main > .entry-content > .video-section {
     border-bottom: 1px solid var(--wp--preset--color--grey-2);
 }
 
-#contact-section-wrapper form label:has(input[type="checkbox"]) {
+#contact-section-wrapper form p,
+#contact-section-wrapper form p:has(input[type="checkbox"]) {
+    margin-top: var(--wp--preset--spacing--20) !important;
+}
+
+#contact-section-wrapper form p:has(.enc-math-captcha, input[type="submit"]) {
+    margin-top: var(--wp--preset--spacing--40) !important;
+}
+
+#contact-section-wrapper form label:has(input[type="checkbox"], .enc-math-captcha) {
     display: flex;
     flex-direction: row;
     grid-gap: var(--wp--preset--spacing--10);
+    height: auto !important;
 }
 
-.wpcf7-checkbox span.wpcf7-list-item {
+#contact-section-wrapper .wpcf7-checkbox span.wpcf7-list-item {
     margin: 0;
 }
 
 #contact-section-wrapper form input[type="checkbox"] {
-    width: var(--wp--preset--spacing--20);
-    height: var(--wp--preset--spacing--20);
-    margin: 1px;
+    width: calc(var(--wp--preset--spacing--20) / 1.5);
+    height: calc(var(--wp--preset--spacing--20) / 1.5);
+    margin: 0;
+    margin-top: calc(var(--wp--preset--spacing--10) / 1.5);
+    padding: 0;
     border: 1px solid var(--wp--preset--color--grey-2);
     outline: none !important;
     appearance: none;
     -webkit-appearance: none;
-    padding: 0;
+    transition: var(--transition);
+    background-image: var(--icon-check);
+    background-repeat: no-repeat;
+    background-position: 2px center;
 }
 
-#contact-section-wrapper form label:has(input[type="checkbox"]) > * {
+#contact-section-wrapper form input[type="checkbox"]:checked {
+    background-color: var(--wp--preset--color--white);
+    border: 1px solid var(--wp--preset--color--white);
+    
+}
+
+#contact-section-wrapper form p:has(.text-595-wrap) {
+    margin-top: 0 !important;
+}
+
+#contact-section-wrapper form label:has(input[type="checkbox"]) > *,
+#contact-section-wrapper form label > span.enc-math-captcha {
     position: relative;
+}
+
+#contact-section-wrapper form label:has(.enc-math-captcha) {
+    flex-direction: column !important;
+    font-size: var(--wp--preset--font-size--small) !important;
+}
+
+#contact-section-wrapper form span.enc-math-captcha {
+    display: flex;
+    flex-direction: row;
+    margin-top: var(--wp--preset--spacing--20);
+    font-size: var(--wp--preset--font-size--medium) !important;
+    color: var(--wp--preset--color--grey-1) !important;
+}
+
+#contact-section-wrapper form span.enc-math-captcha > input {
+    width: var(--wp--preset--spacing--40);
+}
+
+#contact-section-wrapper form input[type="submit"] {
+    width: auto;
+    height: auto;
+    border: 1px solid var(--wp--preset--color--white);
+
+    padding: calc(var(--wp--preset--spacing--10) / 1.5) var(--wp--preset--spacing--10);
+    padding-left: calc(var(--wp--preset--spacing--10) * 3);
+    color: var(--wp--preset--color--black) !important;
+    background-color: var(--wp--preset--color--white) !important;
+}
+#contact-section-wrapper form p:has(input[type="submit"])::before {
+    left: var(--wp--preset--spacing--10);
+    z-index: 10;
 }
 
 /* close button */
 
+#contact-section-wrapper .wp-block-button {
+    background-color: transparent;
+    border: unset;
+    color: var(--wp--preset--color--grey-2);
+}
+
 #contact-section-wrapper button {
     margin-top: var(--wp--preset--spacing--20);
-    mix-blend-mode: difference;
+    filter: invert(1);
 }
 
 #contact-section-wrapper button::before {
     background-image: var(--button-x);
+    
 }
 
 #contact-section-wrapper .wp-block-buttons {
     margin: 0 !important;
     margin-top: var(--wp--preset--spacing--20) !important;
     margin-left: auto !important;
-    padding: calc(var(--wp--preset--spacing--10) / 1.5) var(--wp--preset--spacing--10);
 }
 
 .wp-block-button button.close-contact-form-section:hover::before {
   transform: translate(0, -50%) rotate(-90deg);
 }
+
+.wp-block-button .wp-block-button__link:hover::before,
 
 @media (max-width: 768px) {
     :root {
