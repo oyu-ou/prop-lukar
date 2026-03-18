@@ -25,7 +25,7 @@
     --icon-check: url("data:image/svg+xml,%0A%3Csvg width='7' height='6' viewBox='0 0 7 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0.707092 2.7002L2.70709 4.7002L5.70709 0.700195' stroke='white' stroke-linecap='square'/%3E%3C/svg%3E%0A");
 }
 
-*[aria-hidden="true"],
+*[aria-hidden="true"]:not(.wpcf7-not-valid-tip),
 .wpcf7-spinner {
     display: none !important;
     margin: 0 !important;
@@ -416,10 +416,13 @@ main > .entry-content > .video-section {
 #contact-section-wrapper form label:has(input, textarea) input,
 #contact-section-wrapper form label:has(input, textarea) textarea {
     color: var(--wp--preset--color--white) !important;
+    background-color: var(--wp--preset--color--black) !important;
+    line-height: 2.5;
 }
 
-#contact-section-wrapper form label:has(textarea) {
-    height: calc(var(--wp--preset--spacing--40) * 2);
+#contact-section-wrapper form label:has(textarea),
+#contact-section-wrapper form label textarea {
+    height: calc(var(--wp--preset--spacing--40) * 2) !important;
 }
 
 #contact-section-wrapper form p {
@@ -458,7 +461,10 @@ main > .entry-content > .video-section {
     border-bottom: 1px solid var(--wp--preset--color--grey-2);
 }
 
-#contact-section-wrapper form label:focus-within:not(:has(span.enc-math-captcha)){
+#contact-section-wrapper form label:focus-within:not(:has(span.enc-math-captcha, input[type="checkbox"])),
+#contact-section-wrapper form  label:has(input:not(:placeholder-shown))::before,
+#contact-section-wrapper form  label:has(textarea:not(:placeholder-shown))::before,
+#contact-section-wrapper form .wpcf7-not-valid-tip {
     font-size: calc(var(--wp--preset--font-size--small) - 4px) !important;
     line-height: 0.1;
 }
@@ -466,6 +472,10 @@ main > .entry-content > .video-section {
 #contact-section-wrapper form p,
 #contact-section-wrapper form p:has(input[type="checkbox"]) {
     margin-top: var(--wp--preset--spacing--20) !important;
+}
+
+#contact-section-wrapper form p:has(:not(span)) {
+  margin-left: calc((var(--wp--preset--spacing--20) / 1.5) + var(--wp--preset--spacing--10) + var(--wp--preset--spacing--10));
 }
 
 #contact-section-wrapper form p:has(.enc-math-captcha, input[type="submit"]) {
@@ -500,8 +510,8 @@ main > .entry-content > .video-section {
 }
 
 #contact-section-wrapper form input[type="checkbox"]:checked {
-    background-color: var(--wp--preset--color--white);
-    border: 1px solid var(--wp--preset--color--white);
+    background-color: var(--wp--preset--color--white) !important;
+    border: 1px solid var(--wp--preset--color--white) !important;
 }
 
 #contact-section-wrapper form p:has(.text-595-wrap) {
@@ -536,15 +546,24 @@ main > .entry-content > .video-section {
     width: auto;
     height: auto;
     border: 1px solid var(--wp--preset--color--white);
-
     padding: calc(var(--wp--preset--spacing--10) / 1.5) var(--wp--preset--spacing--10);
     padding-left: calc(var(--wp--preset--spacing--10) * 3);
     color: var(--wp--preset--color--black) !important;
     background-color: var(--wp--preset--color--white) !important;
 }
+
 #contact-section-wrapper form p:has(input[type="submit"])::before {
     left: var(--wp--preset--spacing--10);
     z-index: 10;
+}
+
+#contact-section-wrapper form .wpcf7-not-valid-tip {
+    position: absolute;
+    top: var(--wp--preset--spacing--20);
+    right: 0;
+    width: auto !important;
+    color: #dc3232 !important;
+    font-weight: 300;
 }
 
 /* close button */
@@ -562,7 +581,6 @@ main > .entry-content > .video-section {
 
 #contact-section-wrapper button::before {
     background-image: var(--button-x);
-    
 }
 
 #contact-section-wrapper .wp-block-buttons {
@@ -600,7 +618,7 @@ main > .entry-content > .video-section {
     }
 
     #contact-section-wrapper {
-        width: 100%;
+        width: 80%;
     }
 
     #contact-section-wrapper form label:has(input, textarea),
