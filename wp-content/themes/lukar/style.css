@@ -661,6 +661,13 @@ body:has(button[aria-controls="contact-section-wrapper"][aria-expanded="true"]) 
         height: calc(var(--wp--preset--spacing--40) + var(--wp--preset--spacing--10));
     }
 
+    .swiper-headline-overlay {
+        bottom: var(--wp--preset--spacing--40);
+        bottom: calc(35px + var(--wp--preset--spacing--20));
+        right: 0;
+        left: unset;
+    }
+
     /* mobile menu*/
 
     header > .wp-block-columns {
