@@ -369,7 +369,7 @@ body:has(button[aria-controls="contact-section-wrapper"][aria-expanded="true"]) 
     right: 0;
     top: 0;
     width: 25rem;
-    height: 100vh;
+    height: 100%;
     padding: var(--wp--preset--spacing--20);
     margin: 0;
     background-color: var(--wp--preset--color--black);
