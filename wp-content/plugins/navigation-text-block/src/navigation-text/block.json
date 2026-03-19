@@ -20,6 +20,7 @@
     "allowedBlocks": ["navigation-text-block/navigation-text-item"],
     "supports": {
         "html": false,
+        "anchor": true,
         "align": ["wide", "full"]
     }
 }
