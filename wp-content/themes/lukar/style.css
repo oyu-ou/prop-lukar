@@ -359,7 +359,6 @@ body:has(button[aria-controls="contact-section-wrapper"][aria-expanded="true"]) 
     overflow: hidden;
 }
 
-
 #contact-section-wrapper[aria-hidden="true"] {
     opacity: 0;
     right: calc(0px - 100%);
@@ -395,6 +394,7 @@ body:has(button[aria-controls="contact-section-wrapper"][aria-expanded="true"]) 
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
+    overflow: scroll;
 }
 
 #contact-section-wrapper form > *:not(.contact-headline):first-of-type {
@@ -617,10 +617,11 @@ body:has(button[aria-controls="contact-section-wrapper"][aria-expanded="true"]) 
     background-image: var(--button-x);
 }
 
-#contact-section-wrapper .wp-block-buttons {
-    margin: 0 !important;
-    margin-top: var(--wp--preset--spacing--20) !important;
-    margin-left: auto !important;
+body:has(button[aria-controls="contact-section-wrapper"][aria-expanded="true"]) #contact-section-wrapper .wp-block-buttons:has(.close-contact-form-section) {
+    position: fixed;
+    bottom: var(--wp--preset--spacing--20) !important;
+    right: var(--wp--preset--spacing--20) !important;
+    z-index: 100;
 }
 
 .wp-block-button button.close-contact-form-section:hover::before {
