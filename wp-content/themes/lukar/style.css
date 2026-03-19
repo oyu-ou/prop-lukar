@@ -409,6 +409,7 @@ body:has(button[aria-controls="contact-section-wrapper"][aria-expanded="true"]) 
     line-height: var(--line-height-regular);
     letter-spacing: -0.03px;
     color: var(--wp--preset--color--white) !important;
+    margin-top: 0 !important;
 }
 
 #contact-section-wrapper form > p:has(input, textarea) {
