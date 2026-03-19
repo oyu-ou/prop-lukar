@@ -115,5 +115,27 @@ add_filter( 'allowed_block_types_all', function( $allowed_blocks, $editor_contex
     return array_keys( $all_registered_blocks );
 }, 10, 2 );
 
+// Add action for init phpmailer
+add_action( 'phpmailer_init', function( $phpmailer ) {
+    // Check if the constants are defined
+    if ( defined( 'SMTP_HOST' ) && defined( 'SMTP_PORT' )
+        && defined( 'SMTP_AUTH' ) && defined( 'SMTP_AUTO_TLS' )
+        && defined( 'SMTP_SECURE' )
+        && defined( 'SMTP_USERNAME' ) && defined( 'SMTP_PASSWORD' )
+        && defined( 'SMTP_FROM' ) && defined( 'SMTP_FROM_NAME' )
+        && SMTP_HOST !== '' && SMTP_PORT > 0 && SMTP_FROM !== '' && SMTP_FROM_NAME !== '' ) {
+        $phpmailer->isSMTP();
+        $phpmailer->Host        = SMTP_HOST;
+        $phpmailer->Port        = SMTP_PORT;
+        $phpmailer->SMTPAuth    = SMTP_AUTH;
+        $phpmailer->SMTPAutoTLS = SMTP_AUTO_TLS;
+        $phpmailer->SMTPSecure  = SMTP_SECURE;
+        $phpmailer->Username    = SMTP_USERNAME;
+        $phpmailer->Password    = SMTP_PASSWORD;
+        $phpmailer->From        = SMTP_FROM;
+        $phpmailer->FromName    = SMTP_FROM_NAME;
+    }
+} );
+
 // Include some other sections
 include __DIR__ . '/includes/security.php';
