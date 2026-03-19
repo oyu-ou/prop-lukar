@@ -351,6 +351,8 @@ main > .entry-content > .video-section figure.wp-block-video video {
     transform: scale(0.5);
     transform-origin: center center;
     will-change: transform;
+    height: 100%;
+    width: auto;
 }
 
 /* contact overlay */
