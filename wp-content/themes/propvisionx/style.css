@@ -587,11 +587,12 @@ footer hr.wp-block-separator {
     }
 
     .wp-block-navigation__responsive-container-close {
-        margin-top: 3px;
+        margin-top: 4px !important;
     }
 
     .wp-block-navigation__responsive-container-open {
         display: flex !important;
+        margin-top: 3px !important;
     }
 
     .wp-block-navigation__responsive-container {
