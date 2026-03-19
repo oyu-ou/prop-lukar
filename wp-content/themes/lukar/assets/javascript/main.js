@@ -65,6 +65,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     videoSectionScroll();
+
+    contactFormFilled();
 });
 
 /**
@@ -89,4 +91,24 @@ function videoSectionScroll() {
 
         video.style.transform = `translate(-50%, -50%) scale(${0.5 + progress * 0.5})`;
     }, { passive: true });
+}
+
+
+function contactFormFilled() {
+    const form = document.querySelector('#contact-section-wrapper form');
+    if (!form) return;
+
+    function checkFilled(input) {
+        const label = input.closest('label');
+        if (!label) return;
+        label.classList.toggle('is-filled', input.value.trim() !== '');
+    }
+
+    form.querySelectorAll('input[type="text"], input[type="email"], textarea').forEach(input => {
+        input.addEventListener('input', () => checkFilled(input));
+        input.addEventListener('change', () => checkFilled(input));
+
+        // Check initial state
+        checkFilled(input);
+    });
 }
