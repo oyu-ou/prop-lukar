@@ -690,7 +690,7 @@ body:has(button[aria-controls="contact-section-wrapper"][aria-expanded="true"]) 
     }
     
     header:has(.wp-block-navigation__responsive-container.is-menu-open) .wp-block-column.right {
-        z-index: -1;
+    
     }
     .wp-block-navigation__responsive-container-content,
     .wp-block-navigation__responsive-container-close {
@@ -730,8 +730,8 @@ body:has(button[aria-controls="contact-section-wrapper"][aria-expanded="true"]) 
     }
 
     .wp-block-navigation__responsive-container-close {
-        top: calc(var(--wp--preset--spacing--20) * 1.25);
-        right: calc(var(--wp--preset--spacing--20) );
+        top: calc(var(--wp--preset--spacing--20) * 1.125);
+        right: var(--wp--preset--spacing--20);
     }
 
     .wp-site-blocks::after {
