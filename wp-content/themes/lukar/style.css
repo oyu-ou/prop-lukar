@@ -619,6 +619,10 @@ body:has(button[aria-controls="contact-section-wrapper"][aria-expanded="true"]) 
   transform: translate(0, -50%) rotate(-90deg);
 }
 
+#contact-section-wrapper p a {
+    display: inline;
+}
+
 @media (max-width: 768px) {
     :root {
         --wp--style--global--content-size: calc(100dvw - (var(--wp--preset--spacing--20) * 2));
