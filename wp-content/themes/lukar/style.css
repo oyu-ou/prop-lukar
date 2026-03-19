@@ -695,10 +695,25 @@ body:has(button[aria-controls="contact-section-wrapper"][aria-expanded="true"]) 
     header:has(.wp-block-navigation__responsive-container.is-menu-open) {
         mix-blend-mode: unset !important;
     }
+
+    header .wp-block-columns .wp-block-column.right {
+        display: none;
+    }
     
     header:has(.wp-block-navigation__responsive-container.is-menu-open) .wp-block-column.right {
-    
+        display: flex;
+        justify-content: flex-start;
+        flex-direction: row;
     }
+
+    header .wp-block-column.right > * {
+        max-width: fit-content;
+    }
+
+    header .wp-block-column.right > .wpml-language-switcher-block {
+        margin-top: 3px;
+    }
+
     .wp-block-navigation__responsive-container-content,
     .wp-block-navigation__responsive-container-close {
         filter: invert(1);
@@ -714,7 +729,6 @@ body:has(button[aria-controls="contact-section-wrapper"][aria-expanded="true"]) 
         top: calc(0px - var(--wp--preset--spacing--20));
         right: calc(0px - var(--wp--preset--spacing--20));
     }
-
 
     .wp-block-navigation__responsive-container.is-menu-open { /*wp-block-navigation__responsive-container has-modal-open is-menu-open*/
         position: absolute !important;
@@ -733,7 +747,7 @@ body:has(button[aria-controls="contact-section-wrapper"][aria-expanded="true"]) 
     }
 
     .wp-block-navigation__responsive-container-content {
-        padding-top: var(--wp--preset--spacing--100) !important;
+        padding-top: calc(var(--wp--preset--spacing--100) + var(--wp--preset--spacing--20)) !important;
     }
 
     .wp-block-navigation__responsive-container-close {
