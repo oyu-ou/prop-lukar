@@ -63,4 +63,30 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     }
+
+    videoSectionScroll();
 });
+
+/**
+ * Video section scroll animation
+ */
+function videoSectionScroll() {
+    const section = document.querySelector(
+        'main > .entry-content > .video-section'
+    );
+
+    if (!section) return;
+
+    const video = section.querySelector('figure.wp-block-video video');
+    if (!video) return;
+
+    window.addEventListener('scroll', () => {
+        const rect = section.getBoundingClientRect();
+        const sectionHeight = window.innerHeight;
+
+        // rect.top: sectionHeight = not visible yet, 0 = sticky
+        const progress = Math.min(Math.max(1 - rect.top / sectionHeight, 0), 1);
+
+        video.style.transform = `translate(-50%, -50%) scale(${0.5 + progress * 0.5})`;
+    }, { passive: true });
+}
