@@ -355,6 +355,11 @@ main > .entry-content > .video-section figure.wp-block-video video {
 
 /* contact overlay */
 
+body:has(button[aria-controls="contact-section-wrapper"][aria-expanded="true"]) {
+    overflow: hidden;
+}
+
+
 #contact-section-wrapper[aria-hidden="true"] {
     opacity: 0;
     right: calc(0px - 100%);
