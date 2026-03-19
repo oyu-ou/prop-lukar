@@ -468,6 +468,8 @@ main > .entry-content > .video-section figure.wp-block-video video {
 }
 
 #contact-section-wrapper form label:focus-within:not(:has(span.enc-math-captcha, input[type="checkbox"])),
+#contact-section-wrapper form label.is-filled:not(:has(span.enc-math-captcha, input[type="checkbox"])),
+#contact-section-wrapper form label:focus-within:not(:has(span.enc-math-captcha, input[type="checkbox"])),
 #contact-section-wrapper form  label:has(input:not(:placeholder-shown))::before,
 #contact-section-wrapper form  label:has(textarea:not(:placeholder-shown))::before,
 #contact-section-wrapper form .wpcf7-not-valid-tip {
