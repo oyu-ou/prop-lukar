@@ -25,6 +25,6 @@ $language_prefix = $language_prefix_definition[$lang] ?? $language_prefix_defini
 
 <!-- wp:navigation {"overlayMenu":"auto","layout":{"type":"flex","orientation":"horizontal","justifyContent":"right"}} -->
     <!-- wp:navigation-link {"label":"All-In-One","url":"<?php echo $language_prefix; ?>#all-in-one","kind":"custom"} /-->
-    <!-- wp:navigation-link {"label":"Lösungen","url":"<?php echo $language_prefix; ?>#unser-versprechen","kind":"custom"} /-->
-    <!-- wp:navigation-link {"label":"Das Team","url":"<?php echo $language_prefix; ?>#das-team","kind":"custom"} /-->
+    <!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Solutions', 'lukar' ); ?>","url":"<?php echo $language_prefix . '#' . esc_attr( __( 'solutions', 'lukar' ) ); ?>","kind":"custom"} /-->
+    <!-- wp:navigation-link {"label":"<?php esc_attr_e( 'The team', 'lukar' ); ?>","url":"<?php echo $language_prefix . '#' . esc_attr( __( 'the-team', 'lukar' ) ); ?>","kind":"custom"} /-->
 <!-- /wp:navigation -->

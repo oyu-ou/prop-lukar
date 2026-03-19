@@ -50,3 +50,19 @@ msgstr ""
 #: pattern/contact-section.php:38
 msgid "Close"
 msgstr ""
+
+#: pattern/main-navigation.php:28
+msgid "Solutions"
+msgstr ""
+
+#: pattern/main-navigation.php:28
+msgid "solutions"
+msgstr ""
+
+#: pattern/main-navigation.php:29
+msgid "The team"
+msgstr ""
+
+#: pattern/main-navigation.php:29
+msgid "the-team"
+msgstr ""

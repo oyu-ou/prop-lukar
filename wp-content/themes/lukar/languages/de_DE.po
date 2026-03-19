@@ -51,3 +51,19 @@ msgstr "Kontakt aufnehmen"
 #: pattern/contact-section.php:38
 msgid "Close"
 msgstr "Schließen"
+
+#: pattern/main-navigation.php:28
+msgid "Solutions"
+msgstr "Lösungen"
+
+#: pattern/main-navigation.php:28
+msgid "solutions"
+msgstr "loesungen"
+
+#: pattern/main-navigation.php:29
+msgid "The team"
+msgstr "Das Team"
+
+#: pattern/main-navigation.php:29
+msgid "the-team"
+msgstr "das-team"
