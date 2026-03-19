@@ -88,6 +88,11 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Function for onWheel handling
         function onWheel(event) {
+            // Check for block the scrolling, if the contact section is open
+            if (document.querySelector('button[aria-controls="contact-section-wrapper"][aria-expanded="true"]')) {
+                return;
+            }
+
             // Check if the swiper is not on the top viewport
             if (!isSwiperAtViewportTop()) {
                 // Reset the variable
