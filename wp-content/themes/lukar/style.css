@@ -756,6 +756,6 @@ body:has(button[aria-controls="contact-section-wrapper"][aria-expanded="true"]) 
     }
 
     .wp-site-blocks::after {
-        width: 100%;
+        display: none;
     }
 }
