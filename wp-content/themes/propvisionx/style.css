@@ -209,7 +209,7 @@ header {
     header .wp-block-columns .wp-block-column.right {
         display: flex;
         justify-content: end;
-        grid-gap: 4rem;
+        grid-gap: var(--wp--preset--spacing--40);
     }
 
     .logo {
