@@ -304,7 +304,7 @@ main > .entry-content > .video-section figure video {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 80%;
+    width: 100%;
     height: auto;
 }
 
@@ -631,12 +631,16 @@ body:has(button[aria-controls="contact-section-wrapper"][aria-expanded="true"]) 
     }
 
     main > .entry-content > .navigation-text-block > * {
-         margin: unset !important;
+        margin: unset !important;
     }
 
-    .navigation-text-block__nav, .ntb-nav-counter,
-    .navigation-text-block__content {
+    .navigation-text-block__nav, .ntb-nav-counter {
         width: fit-content !important;
+    }
+
+    .navigation-text-block__content {
+        width: 100% !important;
+        max-width: 100% !important;
     }
 
      main > .entry-content > .navigation-text-block > .navigation-text-block__nav {
@@ -728,5 +732,9 @@ body:has(button[aria-controls="contact-section-wrapper"][aria-expanded="true"]) 
     .wp-block-navigation__responsive-container-close {
         top: calc(var(--wp--preset--spacing--20) * 1.25);
         right: calc(var(--wp--preset--spacing--20) );
+    }
+
+    .wp-site-blocks::after {
+        width: 100%;
     }
 }
