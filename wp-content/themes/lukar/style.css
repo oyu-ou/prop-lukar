@@ -304,8 +304,8 @@ main > .entry-content > .video-section figure video {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 100%;
-    height: auto;
+    width: auto;
+    height: 100%;
 }
 
 main > .entry-content > *, .wp-block-post-title {
@@ -351,8 +351,6 @@ main > .entry-content > .video-section figure.wp-block-video video {
     transform: scale(0.5);
     transform-origin: center center;
     will-change: transform;
-    height: 100%;
-    width: auto;
 }
 
 /* contact overlay */
@@ -684,6 +682,12 @@ body:has(button[aria-controls="contact-section-wrapper"][aria-expanded="true"]) 
         bottom: calc(35px + var(--wp--preset--spacing--20));
         right: 0;
         left: unset;
+    }
+
+    main > .entry-content > .full-slider-section figure img,
+    main > .entry-content > .video-section figure video {
+        width: 100%;
+        height: auto;
     }
 
     /* mobile menu*/
