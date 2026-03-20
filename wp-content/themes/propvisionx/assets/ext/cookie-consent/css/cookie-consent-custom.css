@@ -14,12 +14,6 @@
     padding-left: 1rem;
 }
 
-.cm-wrapper.cc--anim {
-    font-family: "Exo 2" !important;
-    font-family: ;
-    font-size: 1rem;
-}
-
 .cm__title,
 .cm__desc,
 .cm__btn.cm__btn--secondary > span {
@@ -36,4 +30,11 @@
 
 #cc-main .cm--inline .cm__btn-group {
     grid-gap: 1rem;
+}
+
+@media (max-width:640px) {
+    #cc-main .cm__btns,
+    #cc-main .cm--inline .cm__btn-group {
+        grid-gap: unset !important;
+    }
 }
