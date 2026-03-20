@@ -396,6 +396,7 @@ body:has(button[aria-controls="contact-section-wrapper"][aria-expanded="true"]) 
     flex-direction: column;
     justify-content: flex-start;
     overflow: scroll;
+    overflow-x: hidden;
 }
 
 #contact-section-wrapper form > *:not(.contact-headline):first-of-type {
