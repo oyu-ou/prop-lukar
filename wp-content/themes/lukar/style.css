@@ -33,9 +33,10 @@
 }
 
 a,
-p,
+p:not(.cm__desc),
 span,
-h1, h2, h3, h4, h5 {
+h1, h2:not(.cm__title),
+h3, h4, h5 {
     color: var(--wp--preset--color--black) !important;
 }
 
