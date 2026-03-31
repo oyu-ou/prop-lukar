@@ -137,5 +137,39 @@ add_action( 'phpmailer_init', function( $phpmailer ) {
     }
 } );
 
+// Add filter to render the block
+add_filter( 'render_block', function( $block_content, $block ) {
+    // If it not the core/video-block
+    if ( $block['blockName'] !== 'core/video' ) {
+        return $block_content;
+    }
+
+    $block_content .= '<div class="overlay" id="overlay">';
+        $block_content .= '<div class="big-play">';
+            $block_content .= '<svg width="22" height="22" viewBox="0 0 22 22" fill="white">';
+                $block_content .= '<polygon points="6,3 19,11 6,19"/>';
+            $block_content .= '</svg>';
+        $block_content .= '</div>';
+    $block_content .= '</div>';
+
+    $block_content .= '<div class="controls autohide" id="controls">';
+        $block_content .= '<div class="timeline" id="tl">';
+            $block_content .= '<div class="buffered" id="buf"></div>';
+            $block_content .= '<div class="progress" id="prog"></div>';
+            $block_content .= '<div class="thumb"    id="thumb"></div>';
+        $block_content .= '</div>';
+
+        $block_content .= '<div class="row">';
+            $block_content .= '<button class="btn" id="playBtn" title="Play / Pause (Leertaste)">';
+                $block_content .= '<svg id="playIco" width="20" height="20" viewBox="0 0 20 20" fill="white">';
+                    $block_content .= '<polygon points="4,2 17,10 4,18"/>';
+                $block_content .= '</svg>';
+            $block_content .= '</button>';
+        $block_content .= '</div>';
+    $block_content .= '</div>';
+
+    return $block_content;
+}, 10, 2 );
+
 // Include some other sections
 include __DIR__ . '/includes/security.php';
