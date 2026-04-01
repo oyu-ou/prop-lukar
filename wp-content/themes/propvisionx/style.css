@@ -633,3 +633,142 @@ footer hr.wp-block-separator {
 .lang-switch a:hover {
   opacity: 1;
 }
+
+
+/* CUSTOM VIDEO CONTROL */
+.video__control--overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 2;
+}
+
+.video__control--overlay button {
+    --icon-width: 120px;
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    gap: 10px;
+    position: absolute;
+    width: var(--icon-width);
+    height: var(--icon-width);
+    left: calc(50% - var(--icon-width) / 2);
+    top: calc(50% - var(--icon-width) / 2);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 100px;
+
+    background-color: rgba(255, 255, 255, 0.1);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url('data:image/svg+xml,<svg width="33" height="33" viewBox="0 0 33 33" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(%23clip0_2817_1719)"><path d="M3.76953 29.9609C3.76953 31.8945 4.88281 32.8125 6.21094 32.8125C6.79688 32.8125 7.40234 32.6172 8.00781 32.3047L30.7617 19.0039C32.3828 18.0664 32.9297 17.4219 32.9297 16.4062C32.9297 15.3711 32.3828 14.7461 30.7617 13.8086L8.00781 0.507812C7.40234 0.175781 6.79688 0 6.21094 0C4.88281 0 3.76953 0.917969 3.76953 2.85156V29.9609Z" fill="white"/></g><defs><clipPath id="clip0_2817_1719"><rect width="32.9297" height="32.832" fill="white"/></clipPath></defs></svg>');
+
+    cursor: pointer;
+    z-index: 2;
+}
+
+
+.video__control--wrapper {
+    position: absolute;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    padding: 0;
+
+    width: 60px;
+    right: 2rem;
+
+    top: 50%;
+    transform: translate(0, -50%);
+
+    opacity: 1;
+}
+
+.video__control--toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    padding: 10px 0;
+
+    width: 60px;
+
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 100px;
+
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
+
+.video__control--toolbar--item,
+.video__control--toolbar--additional button {
+    width: 40px;
+    height: 40px;
+
+    border: unset;
+    border-radius: 20px;
+
+    cursor: pointer;
+
+    background-color: rgba(255, 255, 255, 0.2);
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+button[data-video-action="volume-up"] {
+    background-image: url('data:image/svg+xml,<svg width="22" height="16" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(%23clip0_2817_1743)"><path d="M17.922 14.9835C18.1876 15.1788 18.5704 15.1007 18.7813 14.7882C20.1485 12.8116 20.9689 10.3038 20.9689 7.546C20.9689 4.78037 20.1251 2.28819 18.7813 0.303811C18.5704 -0.0165015 18.1876 -0.086814 17.922 0.108498C17.6251 0.311623 17.586 0.678811 17.797 0.999123C19.0079 2.78819 19.7735 5.03819 19.7735 7.546C19.7735 10.046 19.0079 12.3116 17.797 14.0929C17.586 14.4132 17.6251 14.7804 17.922 14.9835Z" fill="white"/><path d="M14.9927 12.9135C15.2817 13.1088 15.6411 13.0385 15.8521 12.7416C16.8521 11.3666 17.438 9.47595 17.438 7.54626C17.438 5.61657 16.8599 3.71032 15.8521 2.35095C15.6411 2.05407 15.2817 1.98376 14.9927 2.17907C14.7036 2.37438 14.6567 2.74157 14.8833 3.06188C15.7349 4.26501 16.2272 5.8822 16.2272 7.54626C16.2272 9.21032 15.7193 10.8119 14.8833 12.0307C14.6646 12.351 14.7036 12.7182 14.9927 12.9135Z" fill="white"/><path d="M12.0928 10.8744C12.3506 11.0541 12.7178 10.9994 12.9287 10.6947C13.5302 9.90569 13.8896 8.74163 13.8896 7.54632C13.8896 6.35101 13.5302 5.19476 12.9287 4.39788C12.7178 4.09319 12.3506 4.03069 12.0928 4.21819C11.7724 4.43694 11.7256 4.82757 11.9678 5.14788C12.4209 5.77288 12.6787 6.64007 12.6787 7.54632C12.6787 8.45257 12.4131 9.31194 11.9678 9.94476C11.7334 10.2729 11.7724 10.6479 12.0928 10.8744Z" fill="white"/><path d="M8.42188 14.4443C8.9375 14.4443 9.30469 14.0771 9.30469 13.5693V1.58496C9.30469 1.07715 8.9375 0.663086 8.40625 0.663086C8.03906 0.663086 7.78906 0.819336 7.39844 1.20215L4.0625 4.32715C4.01562 4.37402 3.94531 4.39746 3.86719 4.39746H1.63281C0.570312 4.39746 0 4.9834 0 6.1084V9.01465C0 10.1475 0.570312 10.7256 1.63281 10.7256H3.86719C3.94531 10.7256 4.01562 10.749 4.0625 10.7959L7.39844 13.9521C7.75 14.2959 8.05469 14.4443 8.42188 14.4443Z" fill="white"/></g><defs><clipPath id="clip0_2817_1743"><rect width="21.375" height="15.0998" fill="white"/></clipPath></defs></svg>');
+}
+button[data-video-action="volume-down"] {
+    background-image: url('data:image/svg+xml,<svg width="15" height="14" viewBox="0 0 15 14" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(%23clip0_2817_1752)"><path d="M12.0928 10.227C12.3506 10.4066 12.7178 10.352 12.9287 10.0473C13.5302 9.25823 13.8896 8.09417 13.8896 6.89886C13.8896 5.70354 13.5302 4.5473 12.9287 3.75042C12.7178 3.44573 12.3506 3.38323 12.0928 3.57073C11.7724 3.78948 11.7256 4.18011 11.9678 4.50042C12.4209 5.12542 12.6787 5.99261 12.6787 6.89886C12.6787 7.80511 12.4131 8.66448 11.9678 9.2973C11.7334 9.62542 11.7724 10.0004 12.0928 10.227Z" fill="white"/><path d="M1.58594 10.0703H3.82812C3.89844 10.0703 3.96094 10.0938 4.01562 10.1406L7.53906 13.2969C7.90625 13.6328 8.20312 13.7891 8.57031 13.7891C9.07812 13.7891 9.45312 13.4219 9.45312 12.9141V0.929688C9.45312 0.421875 9.07812 0.0078125 8.55469 0.0078125C8.1875 0.0078125 7.94531 0.179688 7.53906 0.546875L4.01562 3.67188C3.96094 3.71875 3.89844 3.74219 3.82812 3.74219H1.58594C0.523438 3.74219 0 4.28125 0 5.41406V8.40625C0 9.53906 0.53125 10.0703 1.58594 10.0703Z" fill="white"/></g><defs><clipPath id="clip0_2817_1752"><rect width="14.2969" height="13.7891" fill="white"/></clipPath></defs></svg>');
+}
+button[data-video-action="volume-mute"] {
+    background-image: url('data:image/svg+xml,<svg width="17" height="18" viewBox="0 0 17 18" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(%23clip0_2817_1759)"><path d="M11.7427 15.0765C11.6409 15.4461 11.3177 15.6934 10.8945 15.6934C10.5352 15.6934 10.2305 15.5449 9.87109 15.2012L6.54297 12.0449C6.48828 11.9981 6.42578 11.9746 6.34766 11.9746H4.10547C3.05078 11.9746 2.47266 11.3965 2.47266 10.2637V7.35742C2.47266 6.849 2.59073 6.45068 2.81861 6.16795L11.7427 15.0765ZM11.7773 2.83398V10.8286L6.53115 5.58549C6.5352 5.58268 6.5391 5.57948 6.54297 5.57617L9.87109 2.45117C10.2695 2.06836 10.5195 1.91211 10.8789 1.91211C11.4102 1.91211 11.7773 2.32617 11.7773 2.83398Z" fill="white"/><path d="M14.4727 16.5137C14.707 16.7481 15.0898 16.7481 15.3242 16.5137C15.5508 16.2715 15.5586 15.8965 15.3242 15.6621L1.94141 2.28711C1.70703 2.05273 1.31641 2.05273 1.08203 2.28711C0.855469 2.51367 0.855469 2.91211 1.08203 3.13867L14.4727 16.5137Z" fill="white"/></g><defs><clipPath id="clip0_2817_1759"><rect width="16.4688" height="17.5977" fill="white"/></clipPath></defs></svg>');
+}
+button[data-video-action="fullscreen"]{
+    background-image: url('data:image/svg+xml,<svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3.5 0.5H1C0.723858 0.5 0.5 0.723858 0.5 1V3.5" stroke="white" stroke-linecap="round"/><path d="M0.5 17.5L0.5 20C0.5 20.2761 0.723858 20.5 1 20.5H3.5" stroke="white" stroke-linecap="round"/><path d="M17.5 20.5H20C20.2761 20.5 20.5 20.2761 20.5 20V17.5" stroke="white" stroke-linecap="round"/><path d="M20.5 3.5V1C20.5 0.723858 20.2761 0.5 20 0.5L17.5 0.5" stroke="white" stroke-linecap="round"/></svg>')
+}
+
+button[data-video-action]:active {
+    transform: scale(.8);
+}
+
+.video-section.playing .video__control--wrapper {
+    opacity: 0;
+    transition: opacity ease-out 1s;
+}
+
+.video-section.playing:hover .video__control--wrapper {
+    opacity: 1;
+    transition: opacity ease-in .25s;
+}
+
+@media (max-width: 600px) {
+    .video__control--wrapper {
+        bottom: 0;
+        flex-direction: row;
+        right: unset;
+        left: 50%;
+        transform: translate(-50%,0);
+    }
+
+    .video__control--toolbar {
+        flex-direction: row;
+        height: 60px;
+        width: unset;
+        padding: 0 10px;
+    }
+}

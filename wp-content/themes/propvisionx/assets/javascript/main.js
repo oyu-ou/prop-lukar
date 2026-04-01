@@ -1,16 +1,95 @@
 // Add event listener for content loaded
 document.addEventListener('DOMContentLoaded', () => {
 
-  // group 1 – together
-  document.querySelectorAll('header .logo, .wpml-language-switcher-block, .hero-title')
-    .forEach(el => el.classList.add('show'));
+    // group 1 – together
+    document.querySelectorAll('header .logo, .wpml-language-switcher-block, .hero-title')
+        .forEach(el => el.classList.add('show'));
 
-  // group 2 – stagger
-  document.querySelectorAll('nav .wp-block-navigation-item__content')
-    .forEach((el, i) => {
-      setTimeout(() => {
-        el.classList.add('show');
-      }, i * 200);
-    });
+    // group 2 – stagger
+    document.querySelectorAll('nav .wp-block-navigation-item__content')
+        .forEach((el, i) => {
+            setTimeout(() => {
+                el.classList.add('show');
+            }, i * 200);
+        });
 
+    // custom video control
+    document.querySelectorAll('.video-section').forEach((videoSection) => {
+        // Get video
+        const video = videoSection.querySelector('video');
+        const playOverlay = videoSection.querySelector('.video__control--overlay');
+
+        const playButton       = videoSection.querySelector('button[data-video-action="play"]');
+        const volumeUpButton   = videoSection.querySelector('button[data-video-action="volume-up"]');
+        const volumeDownButton = videoSection.querySelector('button[data-video-action="volume-down"]');
+        const volumeMuteButton = videoSection.querySelector('button[data-video-action="volume-mute"]');
+        const fullscreenButton = videoSection.querySelector('button[data-video-action="fullscreen"]');
+
+        if (video) {
+            // Register play video event
+            playButton?.addEventListener('click', togglePlay);
+            video.addEventListener('click', togglePlay);
+
+            // Register louder video event
+            volumeUpButton?.addEventListener('click', () => {
+                if (video.volume <= 0.8) {
+                    video.volume += 0.2;
+                }
+                toggleMute();
+            });
+
+            // Register quieter video event
+            volumeDownButton?.addEventListener('click', () => {
+                if (video.volume >= 0.2 ) {
+                    video.volume -= 0.2;
+                }
+                toggleMute();
+            });
+
+            // Register mute video event
+            volumeMuteButton?.addEventListener('click', () => {
+                toggleMute(true);
+            });
+
+            // Register fullscreen video event
+            fullscreenButton?.addEventListener('click', () => {
+                if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                    const req = videoSection.requestFullscreen || videoSection.webkitRequestFullscreen;
+                    if (req) {
+                        req.call(videoSection);
+                        fullscreenButton.ariaPressed = true;
+                    }
+                } else {
+                    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+                    if (exit) {
+                        exit.call(document);
+                        fullscreenButton.ariaPressed = false;
+                    }
+                }
+            });
+        }
+
+        function togglePlay() {
+            if (video.paused) {
+                video.play();
+                playOverlay.style.visibility = 'hidden';
+                videoSection.classList.add('playing');
+            } else {
+                video.pause();
+                playOverlay.style.visibility = 'visible';
+                videoSection.classList.remove('playing');
+            }
+        }
+
+        function toggleMute(force = false) {
+            if (force) {
+                video.muted = !video.muted;
+                volumeMuteButton.ariaPressed = video.muted;
+                return;
+            }
+
+            video.muted = video.volume === 0;
+            volumeMuteButton.ariaPressed = video.muted;
+        }
+    })
 });
