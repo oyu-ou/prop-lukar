@@ -751,9 +751,7 @@ button[data-video-action]:active {
     transition: opacity ease-out 1s;
 }
 
-
-.video-section.playing.controls-visible .video__control--wrapper,
-.video-section.playing:hover .video__control--wrapper {
+.video-section.playing.controls-visible .video__control--wrapper {
     opacity: 1;
     transition: opacity ease-in .25s;
 }

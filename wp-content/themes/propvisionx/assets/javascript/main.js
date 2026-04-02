@@ -39,6 +39,17 @@ document.addEventListener('DOMContentLoaded', () => {
             playButton?.addEventListener('click', togglePlay);
             video.addEventListener('click', togglePlay);
 
+            // Add control panel on pause state
+            video.addEventListener('pause', () => {
+                clearTimeout(hideTimer);
+                section.classList.add('controls-visible');
+            });
+
+            // Shod control panel temporary on play
+            video.addEventListener('play', () => {
+                showControlsTemporarily();
+            });
+
             // Register louder video event
             volumeUpButton?.addEventListener('click', () => {
                 if (isIOS) {
@@ -112,6 +123,16 @@ document.addEventListener('DOMContentLoaded', () => {
                         showControlsTemporarily();
                     }
                 });
+            } else {
+                videoSection.addEventListener('mousemove', showControlsTemporarily);
+
+                // Maus verlässt den Player → sofort ausblenden
+                videoSection.addEventListener('mouseleave', () => {
+                    clearTimeout(hideTimer);
+                    if (!video.paused) {
+                        videoSection.classList.remove('controls-visible');
+                    }
+                });
             }
         }
 
@@ -145,10 +166,12 @@ document.addEventListener('DOMContentLoaded', () => {
             // Reset old timer
             clearTimeout(hideTimer);
 
-            // Hide after 3 seconds
-            hideTimer = setTimeout(() => {
-                videoSection.classList.remove('controls-visible');
-            }, 3000);
+            // Hide only if video not paused
+            if (!video.paused) {
+                hideTimer = setTimeout(() => {
+                    videoSection.classList.remove('controls-visible');
+                }, 3000);
+            }
         }
     })
 });
