@@ -25,6 +25,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const volumeMuteButton = videoSection.querySelector('button[data-video-action="volume-mute"]');
         const fullscreenButton = videoSection.querySelector('button[data-video-action="fullscreen"]');
 
+        // Identify iOS
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
+            || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+        // Identify touch device
+        const isTouch = navigator.maxTouchPoints > 0;
+
+        let hideTimer = null;
+
         if (video) {
             // Register play video event
             playButton?.addEventListener('click', togglePlay);
@@ -32,6 +41,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Register louder video event
             volumeUpButton?.addEventListener('click', () => {
+                if (isIOS) {
+                    volumeUpButton.querySelector('span').innerText = volumeUpButton.dataset.hint
+                    setTimeout(() => {
+                        volumeUpButton.querySelector('span').innerText = '';
+                    }, 2000);
+
+                    return;
+                }
+
                 if (video.volume <= 0.8) {
                     video.volume += 0.2;
                 }
@@ -40,6 +58,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Register quieter video event
             volumeDownButton?.addEventListener('click', () => {
+                if (isIOS) {
+                    volumeDownButton.querySelector('span').innerText = volumeDownButton.dataset.hint
+                    setTimeout(() => {
+                        volumeDownButton.querySelector('span').innerText = '';
+                    }, 2000);
+
+                    return;
+                }
+
                 if (video.volume >= 0.2 ) {
                     video.volume -= 0.2;
                 }
@@ -67,6 +94,25 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
             });
+
+            if (isTouch) {
+                videoSection.addEventListener('touchend', (e) => {
+                    // Touch in button shows control panel
+                    const isButton = e.target.closest('button');
+                    if (isButton) {
+                        showControlsTemporarily();
+                        return;
+                    }
+
+                    // Touch on video toggle control panel
+                    if (videoSection.classList.contains('controls-visible')) {
+                        clearTimeout(hideTimer);
+                        videoSection.classList.remove('controls-visible');
+                    } else {
+                        showControlsTemporarily();
+                    }
+                });
+            }
         }
 
         function togglePlay() {
@@ -79,6 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 playOverlay.style.visibility = 'visible';
                 videoSection.classList.remove('playing');
             }
+            if (isTouch) showControlsTemporarily();
         }
 
         function toggleMute(force = false) {
@@ -90,6 +137,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
             video.muted = video.volume === 0;
             volumeMuteButton.ariaPressed = video.muted;
+        }
+
+        function showControlsTemporarily() {
+            videoSection.classList.add('controls-visible');
+
+            // Reset old timer
+            clearTimeout(hideTimer);
+
+            // Hide after 3 seconds
+            hideTimer = setTimeout(() => {
+                videoSection.classList.remove('controls-visible');
+            }, 3000);
         }
     })
 });

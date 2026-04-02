@@ -152,10 +152,10 @@ add_filter( 'render_block', function( $block_content, $block ) {
         $block_content .= '<div class="video__control--toolbar">';
     
             // Button - louder
-            $block_content .= '<button title="' . __('Increase volume', 'propvisionx-theme') . '" class="video__control--toolbar--item" data-video-action="volume-up"></button>';
+            $block_content .= '<button title="' . __('Increase volume', 'propvisionx-theme') . '" class="video__control--toolbar--item" data-video-action="volume-up" data-hint="' . __('Use the volume button on the device', 'propvisionx-theme') . '"><span class="hint"></span></button>';
     
             // Button - quieter
-            $block_content .= '<button title="' . __('Decrease volume', 'propvisionx-theme') . '" class="video__control--toolbar--item" data-video-action="volume-down"></button>';
+            $block_content .= '<button title="' . __('Decrease volume', 'propvisionx-theme') . '" class="video__control--toolbar--item" data-video-action="volume-down" data-hint="' . __('Use the volume button on the device', 'propvisionx-theme') . '"><span class="hint"></span></button>';
     
             // Button - mute
             $block_content .= '<button title="' . __('Mute video', 'propvisionx-theme') . '" aria-pressed="false" class="video__control--toolbar--item" data-video-action="volume-mute"></button>';

@@ -34,3 +34,7 @@ msgstr ""
 #: functions.php:166
 msgid "Fullscreen"
 msgstr ""
+
+#: functions.php:155/158
+msgid "Use the volume button on the device"
+msgstr ""

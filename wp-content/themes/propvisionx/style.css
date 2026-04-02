@@ -751,9 +751,28 @@ button[data-video-action]:active {
     transition: opacity ease-out 1s;
 }
 
+
+.video-section.playing.controls-visible .video__control--wrapper,
 .video-section.playing:hover .video__control--wrapper {
     opacity: 1;
     transition: opacity ease-in .25s;
+}
+
+/* iOS volume buttons hint */
+button span.hint:not(:empty) {
+    position: absolute;
+    right: 60px;
+    width: max-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    top: 0;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 100px;
+    color: #fff;
+    font-size: 12px;
+    padding: 0 .5rem;
 }
 
 @media (max-width: 600px) {

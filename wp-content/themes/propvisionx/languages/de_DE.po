@@ -35,3 +35,7 @@ msgstr "Video stummschalten"
 #: functions.php:166
 msgid "Fullscreen"
 msgstr "Vollbildmodus"
+
+#: functions.php:155/158
+msgid "Use the volume button on the device"
+msgstr "Verende die Laustärke-Taste am Gerät"
