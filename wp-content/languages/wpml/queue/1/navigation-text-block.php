@@ -1,0 +1,2 @@
+<?php
+return ['items'=>['Navigation Text\\4block title'=>['urls'=>[],'names'=>[],'cmp'=>['navigation-text-block',1]],'Zweispaltiger Block mit fixierter Navigation und scrollbarem Inhalt.\\4block description'=>['urls'=>[],'names'=>[],'cmp'=>['navigation-text-block',1]],'Navigation Text Item\\4block title'=>['urls'=>[],'names'=>[],'cmp'=>['navigation-text-block',1]],'A single section with a navigation title and arbitrary content.\\4block description'=>['urls'=>[],'names'=>[],'cmp'=>['navigation-text-block',1]]]];
